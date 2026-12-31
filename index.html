@@ -1,1 +1,251 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="theme-color" content="#09090c"> <title>BLACK WOLF</title> <style> * { box-sizing: border-box; margin: 0; padding: 0; } body { min-height: 100vh; background: radial-gradient(ellipse at 50% 42%, #241018 0%, #101014 38%, #08090c 78%); color: #eee9e8; font-family: Arial, Helvetica, sans-serif; overflow-x: hidden; } .page { width: 100%; max-width: 1050px; min-height: 100vh; margin: auto; padding: 24px 20px; display: flex; flex-direction: column; } header { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 24px; border-bottom: 1px solid rgba(180, 145, 105, 0.13); } .brand { display: flex; align-items: center; gap: 10px; color: #e8dfd8; font-size: 15px; letter-spacing: 4px; font-weight: bold; } .brand-mark { color: #b69a72; font-size: 25px; } .status { color: #a18b83; font-size: 10px; letter-spacing: 2px; } .ticker { margin-top: 20px; padding: 13px 0; border-top: 1px solid rgba(180, 145, 105, 0.12); border-bottom: 1px solid rgba(180, 145, 105, 0.12); overflow: hidden; white-space: nowrap; } .ticker-track { display: inline-flex; align-items: center; gap: 48px; animation: move 22s linear infinite; } .ticker-item { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: 1px; } .ticker-item strong { color: #d7c6b3; } .ticker-item span { color: #8e827d; } .demo { color: #b58b65 !important; font-size: 9px; letter-spacing: 1px; } @keyframes move { from { transform: translateX(0); } to { transform: translateX(-35%); } } main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 65px 0 55px; } .wolf-logo { width: 104px; height: 104px; margin-bottom: 27px; border: 1px solid rgba(184, 145, 105, 0.32); border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #29151d, #100e12 72%); box-shadow: 0 0 45px rgba(100, 34, 54, 0.16); } .wolf-logo svg { width: 65px; height: 65px; fill: none; stroke: #c3a47e; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } h1 { font-size: clamp(32px, 8vw, 55px); letter-spacing: 8px; font-weight: 500; color: #eee7df; margin-bottom: 13px; } .subtitle { color: #b59b88; font-size: 12px; letter-spacing: 5px; text-transform: uppercase; } .line { width: 55px; height: 1px; margin: 30px auto; background: linear-gradient(90deg, transparent, #b18c64, transparent); } .lamp-area { display: flex; flex-direction: column; align-items: center; gap: 18px; } .lamp { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #27252a 0%, #111116 65%); border: 1px solid rgba(190, 160, 130, 0.2); transition: 0.4s; box-shadow: 0 0 28px rgba(0, 0, 0, 0.4); } .lamp svg { width: 42px; height: 42px; fill: none; stroke: #8c8580; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: 0.4s; } .lamp.on { box-shadow: 0 0 28px rgba(125, 61, 77, 0.25), 0 0 65px rgba(125, 61, 77, 0.13); border-color: rgba(190, 145, 115, 0.5); } .lamp.on svg { stroke: #d1b18a; } .toggle { background: transparent; border: 1px solid rgba(180, 145, 105, 0.4); color: #c6ad96; padding: 10px 24px; border-radius: 30px; font-size: 10px; letter-spacing: 3px; cursor: pointer; } .toggle:active { background: #28151d; } .lamp-label { color: #716761; font-size: 9px; letter-spacing: 3px; } footer { text-align: center; padding: 22px 0 10px; border-top: 1px solid rgba(180, 145, 105, 0.12); color: #786b65; font-size: 9px; letter-spacing: 3px; } @media (max-width: 480px) { .page { padding: 18px 15px; } h1 { letter-spacing: 5px; } .subtitle { letter-spacing: 3px; } main { padding: 55px 0; } } </style> </head> <body> <div class="page"> <header> <div class="brand"> <span class="brand-mark">◈</span> BLACK WOLF </div> <div class="status">RESEARCH PLATFORM</div> </header> <div class="ticker"> <div class="ticker-track"> <div class="ticker-item"> <strong>XAUUSD</strong> <span>GOLD</span> <span class="demo">DEMO DATA</span> </div> <div class="ticker-item"> <strong>S&P 500</strong> <span>INDEX</span> <span class="demo">DEMO DATA</span> </div> <div class="ticker-item"> <strong>NASDAQ</strong> <span>INDEX</span> <span class="demo">DEMO DATA</span> </div> <div class="ticker-item"> <strong>XAUUSD</strong> <span>GOLD</span> <span class="demo">DEMO DATA</span> </div> <div class="ticker-item"> <strong>S&P 500</strong> <span>INDEX</span> <span class="demo">DEMO DATA</span> </div> <div class="ticker-item"> <strong>NASDAQ</strong> <span>INDEX</span> <span class="demo">DEMO DATA</span> </div> </div> </div> <main> <div class="wolf-logo"> <svg viewBox="0 0 64 64" aria-label="Wolf symbol"> <path d="M12 15 L25 23 L32 19 L39 23 L52 15 L48 37 L40 49 L32 54 L24 49 L16 37 Z"/> <path d="M19 30 L27 34 L32 31 L37 34 L45 30"/> <path d="M24 43 L32 39 L40 43"/> <path d="M27 34 L29 40 M37 34 L35 40"/> <path d="M12 15 L18 26 M52 15 L46 26"/> </svg> </div> <h1>BLACK WOLF</h1> <p class="subtitle">Welcome to Futures</p> <div class="line"></div> <div class="lamp-area"> <div class="lamp" id="lamp"> <svg viewBox="0 0 48 48"> <path d="M16 29 C16 24 11 21 11 15 A13 13 0 0 1 37 15 C37 21 32 24 32 29 Z"/> <path d="M17 34 H31 M19 39 H29 M21 43 H27"/> <path d="M24 2 V0 M5 15 H2 M46 15 H43"/> </svg> </div> <button class="toggle" id="toggle">TURN LIGHT ON</button> <p class="lamp-label">CONTROL YOUR LIGHT</p> </div> </main> <footer> ANALYZE &nbsp; • &nbsp; DISCOVER &nbsp; • &nbsp; TRADE SMARTER </footer> </div> <script> const lamp = document.getElementById("lamp"); const toggle = document.getElementById("toggle"); toggle.addEventListener("click", function () { lamp.classList.toggle("on"); if (lamp.classList.contains("on")) { toggle.textContent = "TURN LIGHT OFF"; } else { toggle.textContent = "TURN LIGHT ON"; } }); </script> </body> </html> 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090c">
+<title>BLACK WOLF</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#09090c;color:#eee8e2;font-family:Arial,Helvetica,sans-serif}
+button{font:inherit;cursor:pointer}
+.page{max-width:1100px;min-height:100vh;margin:auto;padding:22px 18px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 22px;border-bottom:1px solid #30272a}
+.brand{font-size:17px;font-weight:bold;letter-spacing:5px;color:#eee5dc}
+.brand-mark{color:#b99a72;font-size:23px;margin-right:8px}
+.status{font-size:10px;letter-spacing:2px;color:#9b8982}
+.ticker{margin-top:18px;padding:14px 0;border-block:1px solid #292327;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:48px;animation:move 24s linear infinite}
+.ticker-item{font-size:12px;letter-spacing:1px;color:#b9aaa1}
+.ticker-item strong{color:#e2d4c7;margin-right:8px}
+.demo{color:#b18b67;font-size:9px;margin-left:8px}
+@keyframes move{to{transform:translateX(-40%)}}
+
+.screen{display:none;flex:1}
+.screen.active{display:flex}
+#welcome{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:55px 0}
+.wolf-logo{width:104px;height:104px;border:1px solid #665044;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#29151d,#100e12 72%);box-shadow:0 0 45px #4b1d2b35;margin-bottom:26px}
+.wolf-logo svg{width:65px;height:65px;fill:none;stroke:#c3a47e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(34px,8vw,56px);letter-spacing:8px;font-weight:500;margin-bottom:13px}
+.subtitle{font-size:12px;letter-spacing:5px;color:#b59b88}
+.line{width:65px;height:1px;background:linear-gradient(90deg,transparent,#b18c64,transparent);margin:32px auto}
+.lamp-area{display:flex;flex-direction:column;align-items:center;gap:18px}
+.lamp{width:112px;height:112px;border-radius:50%;border:1px solid #51474a;background:radial-gradient(circle,#242126,#111116 70%);display:grid;place-items:center;transition:.4s;box-shadow:0 0 28px #0008}
+.lamp svg{width:48px;height:48px;fill:none;stroke:#88817d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:.4s}
+.lamp.on{border-color:#b99a72;box-shadow:0 0 28px #7d3d4d55,0 0 75px #7d3d4d30;cursor:pointer}
+.lamp.on svg{stroke:#dfc096}
+.lamp:disabled{cursor:default}
+.toggle{background:transparent;border:1px solid #78614f;color:#c6ad96;padding:12px 26px;border-radius:30px;font-size:10px;letter-spacing:3px}
+.toggle:hover{background:#24151c}
+.lamp-label{font-size:9px;letter-spacing:3px;color:#716761}
+.hint{font-size:10px;color:#9b8580;letter-spacing:1px;max-width:280px;line-height:1.7}
+
+#dashboard{flex-direction:column;padding:35px 0}
+.dash-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+.dash-heading h2{font-size:24px;letter-spacing:3px;font-weight:500}
+.eyebrow{font-size:10px;color:#b99a72;letter-spacing:3px;margin-bottom:9px}
+.market-box{padding:20px;border:1px solid #443039;border-radius:12px;background:linear-gradient(120deg,#21151c,#111116);margin-bottom:30px}
+.market-box h3{font-size:27px;letter-spacing:3px;margin:5px 0}
+.market-box p{font-size:11px;color:#a99b96;letter-spacing:2px}
+.section-title{font-size:11px;letter-spacing:3px;color:#b99a72;margin-bottom:15px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool-card{border:1px solid #3b3035;background:#141317;border-radius:10px;padding:20px 15px;text-align:left;color:#eee8e2;min-height:112px;transition:.2s}
+.tool-card:hover{border-color:#a98a6a;background:#21171d;transform:translateY(-2px)}
+.tool-icon{font-size:22px;color:#c2a17b;margin-bottom:14px}
+.tool-card strong{display:block;font-size:13px;letter-spacing:1px;font-weight:500}
+.tool-card small{display:block;color:#817571;font-size:10px;margin-top:7px;line-height:1.5}
+.note{color:#796f6b;font-size:10px;line-height:1.7;margin-top:22px}
+.back{background:transparent;border:1px solid #51434a;color:#c9b8aa;padding:10px 15px;border-radius:25px;font-size:10px;letter-spacing:1px}
+#tool-page{flex-direction:column;padding:45px 0}
+.tool-panel{margin-top:25px;padding:25px;border:1px solid #443039;border-radius:12px;background:#141317}
+.tool-panel h3{font-size:22px;font-weight:500;margin-bottom:12px}
+.tool-panel p{font-size:13px;color:#a99b96;line-height:1.8}
+.coming{display:inline-block;margin-top:22px;padding:8px 12px;border:1px solid #59443b;border-radius:20px;color:#c0a17b;font-size:9px;letter-spacing:2px}
+footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#786b65;font-size:9px;letter-spacing:3px;margin-top:25px}
+
+@media(min-width:650px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-card{min-height:135px}}
+@media(max-width:480px){.page{padding:18px 15px}.brand{font-size:14px;letter-spacing:3px}.status{font-size:8px;letter-spacing:1px}h1{letter-spacing:5px}.subtitle{letter-spacing:3px}#welcome{padding:45px 0}.dash-heading h2{font-size:19px}}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+  <div class="brand"><span class="brand-mark">◈</span>BLACK WOLF</div>
+  <div class="status">QUANTITATIVE RESEARCH</div>
+</header>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><strong>XAUUSD</strong> GOLD <span class="demo">DEMO DATA</span></div>
+    <div class="ticker-item"><strong>S&P 500</strong> INDEX <span class="demo">DEMO DATA</span></div>
+    <div class="ticker-item"><strong>NASDAQ</strong> INDEX <span class="demo">DEMO DATA</span></div>
+    <div class="ticker-item"><strong>XAUUSD</strong> GOLD <span class="demo">DEMO DATA</span></div>
+    <div class="ticker-item"><strong>S&P 500</strong> INDEX <span class="demo">DEMO DATA</span></div>
+    <div class="ticker-item"><strong>NASDAQ</strong> INDEX <span class="demo">DEMO DATA</span></div>
+  </div>
+</div>
+
+<section id="welcome" class="screen active">
+  <div class="wolf-logo">
+    <svg viewBox="0 0 64 64" aria-label="Wolf symbol">
+      <path d="M12 15 L25 23 L32 19 L39 23 L52 15 L48 37 L40 49 L32 54 L24 49 L16 37 Z"/>
+      <path d="M19 30 L27 34 L32 31 L37 34 L45 30"/>
+      <path d="M24 43 L32 39 L40 43"/>
+      <path d="M27 34 L29 40 M37 34 L35 40"/>
+    </svg>
+  </div>
+
+  <h1>BLACK WOLF</h1>
+  <p class="subtitle">WELCOME TO FUTURES</p>
+  <div class="line"></div>
+
+  <div class="lamp-area">
+    <button class="lamp" id="lamp" aria-label="Enter BLACK WOLF" disabled>
+      <svg viewBox="0 0 48 48">
+        <path d="M16 29 C16 24 11 21 11 15 A13 13 0 0 1 37 15 C37 21 32 24 32 29 Z"/>
+        <path d="M17 34 H31 M19 39 H29 M21 43 H27"/>
+        <path d="M24 2 V0 M5 15 H2 M46 15 H43"/>
+      </svg>
+    </button>
+
+    <button class="toggle" id="toggle">TURN LIGHT ON</button>
+    <p class="lamp-label">LIGHT CONTROL</p>
+    <p class="hint" id="lamp-hint">Turn on the light to unlock access. Then tap the lamp to enter.</p>
+  </div>
+</section>
+
+<section id="dashboard" class="screen">
+  <div class="dash-heading">
+    <div>
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2>RESEARCH CENTER</h2>
+    </div>
+    <button class="back" id="exit-dashboard">EXIT</button>
+  </div>
+
+  <div class="market-box">
+    <p class="eyebrow">ACTIVE MARKET</p>
+    <h3>XAUUSD</h3>
+    <p>GOLD · CFD · SHORT-TERM RESEARCH</p>
+  </div>
+
+  <p class="section-title">RESEARCH & ANALYSIS</p>
+
+  <div class="tools-grid">
+    <button class="tool-card" data-tool="Strategy Builder">
+      <div class="tool-icon">⌘</div>
+      <strong>STRATEGY BUILDER</strong>
+      <small>Define and organize trading rules.</small>
+    </button>
+
+    <button class="tool-card" data-tool="Backtesting">
+      <div class="tool-icon">◷</div>
+      <strong>BACKTESTING</strong>
+      <small>Test strategies on historical market data.</small>
+    </button>
+
+    <button class="tool-card" data-tool="Optimization">
+      <div class="tool-icon">⌁</div>
+      <strong>OPTIMIZATION</strong>
+      <small>Explore strategy parameters and settings.</small>
+    </button>
+
+    <button class="tool-card" data-tool="Data Center">
+      <div class="tool-icon">▤</div>
+      <strong>DATA CENTER</strong>
+      <small>Manage and prepare market data.</small>
+    </button>
+
+    <button class="tool-card" data-tool="Statistics">
+      <div class="tool-icon">▥</div>
+      <strong>STATISTICS</strong>
+      <small>Review quantitative performance metrics.</small>
+    </button>
+
+    <button class="tool-card" data-tool="Research Lab">
+      <div class="tool-icon">⌬</div>
+      <strong>RESEARCH LAB</strong>
+      <small>Explore ideas and research workflows.</small>
+    </button>
+  </div>
+
+  <p class="note">Research tools are being developed in stages. No live market connection or backtesting engine is active yet.</p>
+</section>
+
+<section id="tool-page" class="screen">
+  <button class="back" id="back-dashboard">← BACK TO RESEARCH CENTER</button>
+  <div class="tool-panel">
+    <p class="eyebrow">BLACK WOLF · XAUUSD</p>
+    <h3 id="tool-title">STRATEGY BUILDER</h3>
+    <p id="tool-description">This workspace is part of the BLACK WOLF development roadmap.</p>
+    <span class="coming">FOUNDATION IN PROGRESS</span>
+  </div>
+</section>
+
+<footer>ANALYZE · DISCOVER · MEASURE · IMPROVE</footer>
+</div>
+
+<script>
+const lamp = document.getElementById("lamp");
+const toggle = document.getElementById("toggle");
+const hint = document.getElementById("lamp-hint");
+const welcome = document.getElementById("welcome");
+const dashboard = document.getElementById("dashboard");
+const toolPage = document.getElementById("tool-page");
+
+function showScreen(screen) {
+  welcome.classList.remove("active");
+  dashboard.classList.remove("active");
+  toolPage.classList.remove("active");
+  screen.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+toggle.addEventListener("click", function() {
+  const isOn = lamp.classList.toggle("on");
+
+  if (isOn) {
+    lamp.disabled = false;
+    toggle.textContent = "TURN LIGHT OFF";
+    hint.textContent = "Light activated. Tap the lamp itself to enter BLACK WOLF.";
+  } else {
+    lamp.disabled = true;
+    toggle.textContent = "TURN LIGHT ON";
+    hint.textContent = "Turn on the light to unlock access. Then tap the lamp to enter.";
+  }
+});
+
+lamp.addEventListener("click", function() {
+  if (lamp.classList.contains("on")) {
+    showScreen(dashboard);
+  }
+});
+
+document.querySelectorAll(".tool-card").forEach(function(card) {
+  card.addEventListener("click", function() {
+    const name = card.getAttribute("data-tool");
+    document.getElementById("tool-title").textContent = name.toUpperCase();
+    document.getElementById("tool-description").textContent =
+      name + " is a planned workspace in BLACK WOLF. Its functions will be developed and tested in a later stage.";
+    showScreen(toolPage);
+  });
+});
+
+document.getElementById("back-dashboard").addEventListener("click", function() {
+  showScreen(dashboard);
+});
+
+document.getElementById("exit-dashboard").addEventListener("click", function() {
+  lamp.classList.remove("on");
+  lamp.disabled = true;
+  toggle.textContent = "TURN LIGHT ON";
+  hint.textContent = "Turn on the light to unlock access. Then tap the lamp to enter.";
+  showScreen(welcome);
+});
+</script>
+</body>
+</html>
