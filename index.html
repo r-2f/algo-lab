@@ -89,6 +89,14 @@ h1{font-size:clamp(34px,8vw,56px);letter-spacing:8px;font-weight:500;margin-bott
 .saved-actions button{padding:8px 12px;font-size:9px}
 .empty-state{font-size:12px;color:#827772;line-height:1.8}
 .form-message{font-size:11px;color:#c7a77e;margin-top:12px;min-height:16px}
+
+/* Market Structure */
+.check-label{display:flex!important;align-items:center;gap:10px;color:#d4b68e!important;cursor:pointer}
+.check-label input{width:18px!important;height:18px;accent-color:#b99a72;cursor:pointer}
+#ms-settings{margin-top:20px;padding-top:18px;border-top:1px solid #393036}
+#ms-settings[hidden]{display:none}
+.structure-note{font-size:11px;color:#968982;line-height:1.7;margin-top:4px}
+
 footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#786b65;font-size:9px;letter-spacing:3px;margin-top:25px}
 @media(min-width:650px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-card{min-height:135px}.form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.page{padding:18px 15px}.brand{font-size:14px;letter-spacing:3px}.status{font-size:8px;letter-spacing:1px}h1{letter-spacing:5px}.subtitle{letter-spacing:3px}#welcome{padding:45px 0}.dash-heading h2{font-size:19px}.form-panel,.saved-panel{padding:16px}}
@@ -250,6 +258,69 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
           </select>
         </div>
       </div>
+
+      <div class="form-panel">
+        <h3>MARKET STRUCTURE</h3>
+        <div class="field">
+          <label class="check-label" for="ms-enabled">
+            <input type="checkbox" id="ms-enabled">
+            ENABLE MARKET STRUCTURE
+          </label>
+          <p class="muted">Activate this group to define the market structure conditions for your strategy.</p>
+        </div>
+
+        <div id="ms-settings" hidden>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ms-direction">STRUCTURE DIRECTION</label>
+              <select id="ms-direction">
+                <option value="Any">Any direction</option>
+                <option value="Bullish">Bullish</option>
+                <option value="Bearish">Bearish</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ms-event">STRUCTURE EVENT</label>
+              <select id="ms-event">
+                <option value="HH_HL">Higher High & Higher Low</option>
+                <option value="LH_LL">Lower High & Lower Low</option>
+                <option value="BOS">Break of Structure (BOS)</option>
+                <option value="CHOCH">Change of Character (CHOCH)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ms-timeframe">STRUCTURE TIMEFRAME</label>
+              <select id="ms-timeframe">
+                <option value="1 minute">1 Minute</option>
+                <option value="3 minutes">3 Minutes</option>
+                <option value="5 minutes" selected>5 Minutes</option>
+                <option value="15 minutes">15 Minutes</option>
+                <option value="30 minutes">30 Minutes</option>
+                <option value="1 hour">1 Hour</option>
+                <option value="4 hours">4 Hours</option>
+                <option value="Daily">Daily</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ms-lookback">SWING LOOKBACK (CANDLES)</label>
+              <input id="ms-lookback" type="number" min="5" max="200" step="1" value="20">
+            </div>
+
+            <div class="field">
+              <label for="ms-confirmation">BREAK CONFIRMATION</label>
+              <select id="ms-confirmation">
+                <option value="Close">Candle close beyond swing</option>
+                <option value="Wick">Wick break</option>
+              </select>
+            </div>
+          </div>
+          <p class="structure-note">These settings define the condition. Actual market structure detection will be implemented with the historical data engine.</p>
+        </div>
+      </div>
+
       <div class="action-row">
         <button class="primary-btn" type="submit" id="save-button">SAVE STRATEGY</button>
         <button class="secondary-btn" type="button" id="new-strategy">NEW / CLEAR</button>
@@ -343,6 +414,13 @@ const form=document.getElementById("strategy-form");
 const savedList=document.getElementById("saved-list");
 const message=document.getElementById("form-message");
 
+const msEnabled=document.getElementById("ms-enabled");
+const msSettings=document.getElementById("ms-settings");
+
+msEnabled.addEventListener("change",function(){
+  msSettings.hidden=!msEnabled.checked;
+});
+
 function getStrategies(){
   try{
     const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
@@ -367,6 +445,7 @@ function resetForm(){
   document.getElementById("strategy-id").value="";
   document.getElementById("form-heading").textContent="STRATEGY OVERVIEW";
   document.getElementById("save-button").textContent="SAVE STRATEGY";
+  msSettings.hidden=true;
   message.textContent="";
 }
 
@@ -420,10 +499,29 @@ function renderStrategies(){
 
 form.addEventListener("submit",function(event){
   event.preventDefault();
+
   const name=document.getElementById("strategy-name").value.trim();
   if(!name){
     message.textContent="Please enter a strategy name.";
     return;
+  }
+
+  const marketStructure={
+    enabled:msEnabled.checked,
+    direction:document.getElementById("ms-direction").value,
+    event:document.getElementById("ms-event").value,
+    timeframe:document.getElementById("ms-timeframe").value,
+    lookback:Number(document.getElementById("ms-lookback").value),
+    confirmation:document.getElementById("ms-confirmation").value
+  };
+
+  if(marketStructure.enabled){
+    if(!Number.isInteger(marketStructure.lookback)||
+       marketStructure.lookback<5||
+       marketStructure.lookback>200){
+      message.textContent="Swing Lookback must be a whole number between 5 and 200.";
+      return;
+    }
   }
 
   const items=getStrategies();
@@ -440,6 +538,7 @@ form.addEventListener("submit",function(event){
     direction:document.getElementById("direction").value,
     timeframe:document.getElementById("timeframe").value,
     contextTimeframe:document.getElementById("context-timeframe").value,
+    marketStructure:marketStructure,
     updatedAt:new Date().toISOString()
   };
 
@@ -459,6 +558,7 @@ form.addEventListener("submit",function(event){
 function editStrategy(id){
   const item=getStrategies().find(s=>s.id===id);
   if(!item)return;
+
   document.getElementById("strategy-id").value=item.id;
   document.getElementById("strategy-name").value=item.name;
   document.getElementById("strategy-description").value=item.description||"";
@@ -468,6 +568,16 @@ function editStrategy(id){
   document.getElementById("direction").value=item.direction;
   document.getElementById("timeframe").value=item.timeframe;
   document.getElementById("context-timeframe").value=item.contextTimeframe;
+
+  const ms=item.marketStructure||{};
+  msEnabled.checked=ms.enabled===true;
+  document.getElementById("ms-direction").value=ms.direction||"Any";
+  document.getElementById("ms-event").value=ms.event||"HH_HL";
+  document.getElementById("ms-timeframe").value=ms.timeframe||"5 minutes";
+  document.getElementById("ms-lookback").value=ms.lookback||20;
+  document.getElementById("ms-confirmation").value=ms.confirmation||"Close";
+  msSettings.hidden=!msEnabled.checked;
+
   document.getElementById("form-heading").textContent="EDIT STRATEGY";
   document.getElementById("save-button").textContent="UPDATE STRATEGY";
   message.textContent="Editing selected strategy.";
