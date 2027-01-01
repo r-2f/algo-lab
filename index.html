@@ -250,33 +250,23 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <label class="check-option"><input class="liq-level-choice" type="checkbox" value="ERL">External Range Liquidity (ERL)</label>
 </div>
 
-<p class="subsection-title">SESSION DEFINITIONS & TIMEZONE CONVERSION</p>
-<div class="form-grid">
+<p class="subsection-title">SESSION OPENINGS</p>
 <div class="field"><label for="session-timezone">DISPLAY TIMEZONE</label><select id="session-timezone">
-<option value="Asia/Damascus">Asia/Damascus</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option><option value="Asia/Riyadh">Asia/Riyadh</option><option value="Asia/Dubai">Asia/Dubai</option><option value="Asia/Tokyo">Asia/Tokyo</option><option value="BROKER_CHART">Broker / Chart Time</option>
+<option value="Asia/Damascus" selected>Asia/Damascus</option>
+<option value="UTC">UTC</option>
+<option value="Europe/London">Europe/London</option>
+<option value="America/New_York">America/New_York</option>
+<option value="Asia/Riyadh">Asia/Riyadh</option>
+<option value="Asia/Dubai">Asia/Dubai</option>
+<option value="Asia/Tokyo">Asia/Tokyo</option>
+<option value="Europe/Berlin">Europe/Berlin</option>
+<option value="Europe/Athens">Europe/Athens</option>
+<option value="Europe/Istanbul">Europe/Istanbul</option>
+<option value="Africa/Cairo">Africa/Cairo</option>
 </select></div>
-<div class="field"><label for="session-date">TRADING DATE</label><input id="session-date" type="date"></div>
-<div class="field"><label for="broker-zone">BROKER / CHART TIMEZONE (IANA)</label><select id="broker-zone">
-<option value="Asia/Damascus">Asia/Damascus</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option><option value="Asia/Riyadh">Asia/Riyadh</option><option value="Asia/Dubai">Asia/Dubai</option><option value="Asia/Tokyo">Asia/Tokyo</option><option value="Europe/Berlin">Europe/Berlin</option><option value="Europe/Athens">Europe/Athens</option><option value="Europe/Istanbul">Europe/Istanbul</option><option value="Africa/Cairo">Africa/Cairo</option><option value="Australia/Sydney">Australia/Sydney</option>
-</select></div>
-</div>
-<p class="structure-note">Broker / Chart Time is a selectable IANA timezone. It is not assumed to be a fixed timezone; select the actual timezone used by your broker's chart.</p>
-<p class="subsection-title">SESSION WINDOWS — ORIGINAL LOCAL SESSION TIME</p>
-<p class="structure-note">Original session clock times are fixed to each session's reference timezone. Changing the display timezone does not change these original times.</p>
-<div class="form-grid">
-<div class="field"><label for="asia-zone">ASIA SESSION TIMEZONE</label><select id="asia-zone"><option value="Asia/Tokyo">Asia/Tokyo</option><option value="Asia/Dubai">Asia/Dubai</option><option value="UTC">UTC</option><option value="BROKER_CHART">Broker / Chart Time</option></select></div>
-<div class="field"><label for="asia-start">ASIA START — ORIGINAL TIME</label><input id="asia-start" type="time" value="00:00"></div>
-<div class="field"><label for="asia-end">ASIA END — ORIGINAL TIME</label><input id="asia-end" type="time" value="08:00"></div>
-<div class="field"><label for="london-zone">LONDON SESSION TIMEZONE</label><input id="london-zone" value="Europe/London" readonly></div>
-<div class="field"><label for="london-start">LONDON START — ORIGINAL TIME</label><input id="london-start" type="time" value="08:00"></div>
-<div class="field"><label for="london-end">LONDON END — ORIGINAL TIME</label><input id="london-end" type="time" value="16:00"></div>
-<div class="field"><label for="ny-zone">NEW YORK SESSION TIMEZONE</label><input id="ny-zone" value="America/New_York" readonly></div>
-<div class="field"><label for="ny-start">NEW YORK START — ORIGINAL TIME</label><input id="ny-start" type="time" value="08:00"></div>
-<div class="field"><label for="ny-end">NEW YORK END — ORIGINAL TIME</label><input id="ny-end" type="time" value="17:00"></div>
-</div>
-<p class="subsection-title">SESSION TIME CONVERSION PREVIEW</p>
-<div class="time-preview" id="session-preview" aria-live="polite"><div>Choose a trading date to calculate session times.</div></div>
-<p class="structure-note">DST transitions are checked for each session. Ambiguous repeated local times use the earlier occurrence; nonexistent local times are reported as invalid and are not silently converted.</p>
+<input type="hidden" id="session-date">
+<div class="time-preview" id="session-preview" aria-live="polite"><div>Session opening times will appear here.</div></div>
+<p class="structure-note">Session reference timezones are handled internally. Opening times are automatically converted to the selected display timezone, including daylight-saving changes where applicable.</p>
 <p class="structure-note">Actual liquidity level calculation and sweep detection require historical OHLC data and a tested market-data engine.</p>
 </div>
 </div>
@@ -329,22 +319,14 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <h3>OPEN PRICE ALIGNMENT</h3>
 <div class="field"><label class="check-label" for="open-enabled"><input type="checkbox" id="open-enabled"> ENABLE OPEN PRICE ALIGNMENT</label><p class="muted">Evaluate the actual entry price against enabled opening price levels after all other setup confirmations.</p></div>
 <div id="open-settings" class="condition-settings" hidden>
-<div class="field"><label class="check-label" for="daily-open-enabled"><input type="checkbox" id="daily-open-enabled" checked> USE DAILY OPEN</label></div>
-<div class="form-grid">
-<div class="field"><label for="daily-open-zone">DAILY OPEN TIMEZONE</label><select id="daily-open-zone"><option value="Asia/Damascus">Asia/Damascus</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option><option value="Asia/Riyadh">Asia/Riyadh</option><option value="Asia/Dubai">Asia/Dubai</option><option value="Asia/Tokyo">Asia/Tokyo</option><option value="BROKER_CHART">Broker / Chart Time</option></select></div>
-<div class="field"><label for="daily-open-time">DAILY OPEN TIME</label><input id="daily-open-time" type="time" value="00:00"></div>
-</div>
-<div class="field"><label class="check-label" for="london-open-enabled"><input type="checkbox" id="london-open-enabled" checked> USE LONDON OPEN</label></div>
-<div class="form-grid">
-<div class="field"><label for="london-open-zone">LONDON OPEN TIMEZONE</label><input id="london-open-zone" value="Europe/London" readonly></div>
-<div class="field"><label for="london-open-time">LONDON SESSION OPEN TIME</label><input id="london-open-time" type="time" value="08:00"></div>
-</div>
+<div class="field"><label class="check-label" for="asia-session-enabled"><input type="checkbox" id="asia-session-enabled" checked> USE ASIA SESSION</label></div>
+<div class="field"><label class="check-label" for="london-session-enabled"><input type="checkbox" id="london-session-enabled" checked> USE LONDON SESSION</label></div>
 <div class="time-preview">
-<div><strong>LONG RULE:</strong> Entry price must be BELOW every enabled opening level.</div>
-<div><strong>SHORT RULE:</strong> Entry price must be ABOVE every enabled opening level.</div>
-<div><strong>IMPORTANT:</strong> If both levels are enabled, both conditions must be satisfied. A price between the levels is rejected.</div>
+<div><strong>LONG RULE:</strong> Actual entry price must be BELOW every enabled session opening level.</div>
+<div><strong>SHORT RULE:</strong> Actual entry price must be ABOVE every enabled session opening level.</div>
+<div><strong>REQUIREMENT:</strong> If both sessions are enabled, both conditions must be satisfied. A price between the two levels is rejected.</div>
 </div>
-<p class="structure-note">This is the specified contrarian alignment rule. Actual opening prices and entry filtering require market OHLC data and an execution/backtesting engine.</p>
+<p class="structure-note">Asia Session is the strategy's Daily Open reference. Opening prices are shared with the Session Openings settings above; no separate timezone or clock-time fields are used here. Actual entry filtering requires market OHLC data and an execution/backtesting engine.</p>
 </div>
 </div>
 
@@ -679,7 +661,7 @@ try{new Intl.DateTimeFormat("en-US",{timeZone:zone});return true;}
 catch(error){return false;}
 }
 function resolveTimeZone(zone){
-return zone==="BROKER_CHART"?val("broker-zone"):zone;
+return zone;
 }
 function sameWallTime(parts,desired){
 return parts.year===desired.year&&parts.month===desired.month&&parts.day===desired.day&&
@@ -724,61 +706,26 @@ year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"
 }
 function getSessionDisplay(){
 const date=val("session-date");
-const displayZone=resolveTimeZone(val("session-timezone"));
-if(!date)return '<div>Choose a trading date to calculate session times.</div>';
-if(!validateTimeZone(displayZone))return '<div>Invalid display timezone. Check the selected broker timezone.</div>';
+const displayZone=val("session-timezone");
+if(!date)return '<div>Session opening times are being prepared.</div>';
+if(!validateTimeZone(displayZone))return '<div>Invalid display timezone. Please choose a valid timezone.</div>';
 
 const sessions=[
-{name:"Asia",zone:resolveTimeZone(val("asia-zone")),start:val("asia-start"),end:val("asia-end")},
-{name:"London",zone:"Europe/London",start:val("london-start"),end:val("london-end")},
-{name:"New York",zone:"America/New_York",start:val("ny-start"),end:val("ny-end")}
+{name:"Asia Session",zone:"Asia/Tokyo",open:"00:00"},
+{name:"London Session",zone:"Europe/London",open:"08:00"},
+{name:"New York Session",zone:"America/New_York",open:"08:00"}
 ];
-
 const lines=[
-'<div class="session-preview-heading">SELECTED DISPLAY TIMEZONE: '+escapeHTML(displayZone)+'</div>',
-'<div class="session-preview-heading">REFERENCE TRADING DATE: '+escapeHTML(date)+'</div>',
-'<div class="session-zone">Original session times remain fixed to their own timezone. Converted times below use the selected display timezone.</div>'
+'<div class="session-preview-heading">SESSION OPENINGS · '+escapeHTML(displayZone)+'</div>'
 ];
-
 sessions.forEach(session=>{
-if(!validateTimeZone(session.zone)||!session.start||!session.end){
-lines.push('<div class="session-preview-row"><div class="session-original"><strong>'+escapeHTML(session.name)+':</strong> Invalid session definition.</div></div>');
+const result=wallTimeToTimestamp(date,session.open,session.zone);
+if(result.status==="nonexistent"||!result.timestamp){
+lines.push('<div class="session-preview-row"><div class="session-original"><strong>'+escapeHTML(session.name)+'</strong><br>Unavailable because this local time does not exist on the selected date.</div></div>');
 return;
 }
-let endDate=date;
-if(session.end<=session.start)endDate=addDays(date,1);
-
-const startResult=wallTimeToTimestamp(date,session.start,session.zone);
-const endResult=wallTimeToTimestamp(endDate,session.end,session.zone);
-
-if(startResult.status==="nonexistent"||endResult.status==="nonexistent"){
-lines.push(
-'<div class="session-preview-row"><div class="session-original"><strong>'+escapeHTML(session.name)+':</strong> DST warning — one of the selected local times does not exist on this date.</div></div>'
-);
-return;
-}
-if(!startResult.timestamp||!endResult.timestamp||endResult.timestamp<=startResult.timestamp){
-lines.push('<div class="session-preview-row"><div class="session-original"><strong>'+escapeHTML(session.name)+':</strong> Invalid session time range.</div></div>');
-return;
-}
-
-const convertedStart=formatInZone(startResult.timestamp,displayZone);
-const convertedEnd=formatInZone(endResult.timestamp,displayZone);
-const ambiguity=[];
-if(startResult.status==="ambiguous")ambiguity.push("start time repeated; earlier occurrence selected");
-if(endResult.status==="ambiguous")ambiguity.push("end time repeated; earlier occurrence selected");
-
-lines.push(
-'<div class="session-preview-row">'+
-'<div class="session-original"><strong>'+escapeHTML(session.name)+' · ORIGINAL LOCAL TIME:</strong><br>'+
-escapeHTML(date+" "+session.start)+' → '+escapeHTML(endDate+" "+session.end)+
-'<br>Timezone: '+escapeHTML(session.zone)+'</div>'+
-'<div class="session-converted"><strong>CONVERTED DISPLAY TIME:</strong><br>'+
-escapeHTML(convertedStart)+' → '+escapeHTML(convertedEnd)+'</div>'+
-'<div class="session-zone">Displayed in '+escapeHTML(displayZone)+
-(ambiguity.length?'<br>DST notice: '+escapeHTML(ambiguity.join("; ")): '')+
-'</div></div>'
-);
+const ambiguity=result.status==="ambiguous"?' · DST repeated time: earlier occurrence selected':'';
+lines.push('<div class="session-preview-row"><div class="session-converted"><strong>'+escapeHTML(session.name)+'</strong><br>'+escapeHTML(formatInZone(result.timestamp,displayZone))+ '</div><div class="session-zone">Displayed in '+escapeHTML(displayZone)+escapeHTML(ambiguity)+'</div></div>');
 });
 return lines.join("");
 }
@@ -789,10 +736,7 @@ function setDefaultTradingDate(){
 const now=new Date();
 setVal("session-date",dateStringFromParts(now.getFullYear(),now.getMonth()+1,now.getDate()));
 }
-[
-"session-date","session-timezone","broker-zone","asia-zone","asia-start","asia-end",
-"london-start","london-end","ny-start","ny-end"
-].forEach(id=>document.getElementById(id).addEventListener("change",updateSessionPreview));
+["session-timezone"].forEach(id=>document.getElementById(id).addEventListener("change",updateSessionPreview));
 
 /* FORM RESET */
 function resetForm(){
@@ -817,7 +761,7 @@ if(s.marketStructure.enabled)names.push("Market Structure");
 if(s.liquidity.enabled)names.push("Liquidity");
 if(s.fvg.enabled)names.push("FVG");
 if(s.powerOfThree.enabled)names.push("PO3");
-if(s.openPriceAlignment.enabled)names.push("Open Price");
+if(s.openPriceAlignment.enabled)names.push("Open Price Alignment");
 if(s.premiumDiscount.enabled)names.push("Premium & Discount");
 if(s.orderBlocks.enabled)names.push("Order Blocks");
 if(s.fundamentalMacro.enabled)names.push("Macro");
@@ -877,10 +821,9 @@ timeframe:val("ms-timeframe"),lookback:Number(val("ms-lookback")),confirmation:v
 
 const sessions={
 displayTimezone:val("session-timezone"),tradingDate:val("session-date"),
-brokerTimezone:val("broker-zone"),timezone:val("session-timezone"),
-asia:{timezone:val("asia-zone"),start:val("asia-start"),end:val("asia-end")},
-london:{timezone:"Europe/London",start:val("london-start"),end:val("london-end")},
-newYork:{timezone:"America/New_York",start:val("ny-start"),end:val("ny-end")}
+asia:{timezone:"Asia/Tokyo",open:"00:00"},
+london:{timezone:"Europe/London",open:"08:00"},
+newYork:{timezone:"America/New_York",open:"08:00"}
 };
 
 const liquidity={
@@ -907,13 +850,14 @@ sequence:["Accumulation","Manipulation","Distribution"]
 
 const openPriceAlignment={
 enabled:checked("open-enabled"),
-dailyOpen:{enabled:checked("daily-open-enabled"),timezone:val("daily-open-zone"),time:val("daily-open-time")},
-londonOpen:{enabled:checked("london-open-enabled"),timezone:"Europe/London",time:val("london-open-time")},
+asiaSession:{enabled:checked("asia-session-enabled")},
+londonSession:{enabled:checked("london-session-enabled")},
 rule:{
-long:"Entry price must be below every enabled opening level",
-short:"Entry price must be above every enabled opening level",
+long:"Actual entry price must be below every enabled session opening level",
+short:"Actual entry price must be above every enabled session opening level",
 evaluation:"After all other setup confirmations, at actual entry price",
-requireAllEnabledLevels:true
+requireAllEnabledLevels:true,
+asiaSessionIsDailyOpenReference:true
 }
 };
 
@@ -987,24 +931,8 @@ if(s.liquidity.enabled){
 if(!isIntegerInRange(s.liquidity.lookback,5,500)){
 message.textContent="Liquidity Lookback must be a whole number between 5 and 500.";return false;
 }
-if(!s.liquidity.sessions.tradingDate){
-message.textContent="Please select a trading date for session conversion.";return false;
-}
-const ss=s.liquidity.sessions;
-const zones=[
-resolveTimeZone(ss.displayTimezone),
-resolveTimeZone(ss.asia.timezone),
-ss.london.timezone,
-ss.newYork.timezone,
-ss.brokerTimezone
-];
-if(!zones.every(validateTimeZone)){
-message.textContent="One of the selected session timezones is invalid.";return false;
-}
-if(!validClockTime(ss.asia.start)||!validClockTime(ss.asia.end)||
-!validClockTime(ss.london.start)||!validClockTime(ss.london.end)||
-!validClockTime(ss.newYork.start)||!validClockTime(ss.newYork.end)){
-message.textContent="Please enter valid session start and end times.";return false;
+if(!validateTimeZone(s.liquidity.sessions.displayTimezone)){
+message.textContent="Please select a valid Display Timezone.";return false;
 }
 }
 if(s.fvg.enabled){
@@ -1067,17 +995,11 @@ message.textContent="Fundamental analysis selections are invalid.";return false;
 }
 if(s.openPriceAlignment.enabled){
 const o=s.openPriceAlignment;
-if(!o.dailyOpen.enabled&&!o.londonOpen.enabled){
-message.textContent="Enable Daily Open, London Open, or both.";return false;
+if(!o.asiaSession.enabled&&!o.londonSession.enabled){
+message.textContent="Enable Asia Session, London Session, or both.";return false;
 }
-if(o.dailyOpen.enabled&&!validateTimeZone(resolveTimeZone(o.dailyOpen.timezone))){
-message.textContent="Invalid Daily Open timezone. Check the broker timezone if selected.";return false;
-}
-if(o.dailyOpen.enabled&&!validClockTime(o.dailyOpen.time)){
-message.textContent="Enter a valid Daily Open time.";return false;
-}
-if(o.londonOpen.enabled&&!validClockTime(o.londonOpen.time)){
-message.textContent="Enter a valid London Open time.";return false;
+if(!validateTimeZone(s.liquidity.sessions.displayTimezone)){
+message.textContent="Please select a valid Display Timezone.";return false;
 }
 }
 return true;
@@ -1154,17 +1076,8 @@ savedLevels=legacyMap[liq.levelSource]||[];
 setCheckedLiquidityLevels(savedLevels);
 
 const sessions=liq.sessions||{};
-const oldTimezone=sessions.timezone||"UTC";
-setVal("session-timezone",sessions.displayTimezone||oldTimezone);
-setVal("broker-zone",sessions.brokerTimezone||"Asia/Damascus");
+setVal("session-timezone",sessions.displayTimezone||"Asia/Damascus");
 setVal("session-date",sessions.tradingDate||dateStringFromParts(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate()));
-setVal("asia-zone",(sessions.asia&&sessions.asia.timezone)||"Asia/Tokyo");
-setVal("asia-start",(sessions.asia&&sessions.asia.start)||"00:00");
-setVal("asia-end",(sessions.asia&&sessions.asia.end)||"08:00");
-setVal("london-start",(sessions.london&&sessions.london.start)||"08:00");
-setVal("london-end",(sessions.london&&sessions.london.end)||"16:00");
-setVal("ny-start",(sessions.newYork&&sessions.newYork.start)||"08:00");
-setVal("ny-end",(sessions.newYork&&sessions.newYork.end)||"17:00");
 document.getElementById("liq-settings").hidden=!liq.enabled;
 
 const fvg=item.fvg;
@@ -1194,13 +1107,10 @@ document.getElementById("po3-settings").hidden=!po3.enabled;
 
 const op=item.openPriceAlignment;
 setChecked("open-enabled",op.enabled);
-const daily=op.dailyOpen||{};
-const london=op.londonOpen||{};
-setChecked("daily-open-enabled",daily.enabled!==false);
-setVal("daily-open-zone",daily.timezone||"Asia/Damascus");
-setVal("daily-open-time",daily.time||"00:00");
-setChecked("london-open-enabled",london.enabled!==false);
-setVal("london-open-time",london.time||"08:00");
+const asiaEnabled=op.asiaSession?op.asiaSession.enabled!==false:((op.dailyOpen||{}).enabled!==false);
+const londonEnabled=op.londonSession?op.londonSession.enabled!==false:((op.londonOpen||{}).enabled!==false);
+setChecked("asia-session-enabled",asiaEnabled);
+setChecked("london-session-enabled",londonEnabled);
 document.getElementById("open-settings").hidden=!op.enabled;
 
 const pd=item.premiumDiscount;
