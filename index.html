@@ -733,8 +733,9 @@ function updateSessionPreview(){
 document.getElementById("session-preview").innerHTML=getSessionDisplay();
 }
 function setDefaultTradingDate(){
-const now=new Date();
-setVal("session-date",dateStringFromParts(now.getFullYear(),now.getMonth()+1,now.getDate()));
+const zone=val("session-timezone")||"Asia/Damascus";
+const nowParts=getZonedParts(Date.now(),validateTimeZone(zone)?zone:"Asia/Damascus");
+setVal("session-date",dateStringFromParts(nowParts.year,nowParts.month,nowParts.day));
 }
 ["session-timezone"].forEach(id=>document.getElementById(id).addEventListener("change",updateSessionPreview));
 
