@@ -100,6 +100,9 @@ h1{font-size:clamp(34px,8vw,56px);letter-spacing:8px;font-weight:500;margin-bott
 .check-option{display:flex;align-items:flex-start;gap:9px;padding:10px;background:#100f13;border:1px solid #393036;border-radius:7px;color:#cbbdb3;font-size:11px;line-height:1.5}
 .check-option input{width:16px;height:16px;flex:0 0 16px;margin-top:1px;accent-color:#b99a72}
 .subsection-title{font-size:10px;letter-spacing:2px;color:#b99a72;margin:18px 0 10px}
+.time-preview{padding:13px;margin:10px 0 18px;background:#100f13;border:1px solid #393036;border-radius:8px}
+.time-preview div{font-size:11px;color:#cbbdb3;line-height:1.9}
+.time-preview strong{color:#d4b68e}
 @media(max-width:480px){.check-grid{grid-template-columns:1fr}}
 footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#786b65;font-size:9px;letter-spacing:3px;margin-top:25px}
 @media(min-width:650px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-card{min-height:135px}.form-grid{grid-template-columns:1fr 1fr}}
@@ -112,6 +115,7 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
   <div class="brand"><span class="brand-mark">◈</span>BLACK WOLF</div>
   <div class="status">QUANTITATIVE RESEARCH</div>
 </header>
+
 <div class="ticker">
   <div class="ticker-track">
     <div class="ticker-item"><strong>XAUUSD</strong> GOLD <span class="demo">DEMO DATA</span></div>
@@ -161,30 +165,12 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
   </div>
   <p class="section-title">RESEARCH & ANALYSIS</p>
   <div class="tools-grid">
-    <button class="tool-card" data-tool="Strategy Builder">
-      <div class="tool-icon">⌘</div><strong>STRATEGY BUILDER</strong>
-      <small>Define and organize trading rules.</small>
-    </button>
-    <button class="tool-card" data-tool="Backtesting">
-      <div class="tool-icon">◷</div><strong>BACKTESTING</strong>
-      <small>Test strategies on historical market data.</small>
-    </button>
-    <button class="tool-card" data-tool="Optimization">
-      <div class="tool-icon">⌁</div><strong>OPTIMIZATION</strong>
-      <small>Explore strategy parameters and settings.</small>
-    </button>
-    <button class="tool-card" data-tool="Data Center">
-      <div class="tool-icon">▤</div><strong>DATA CENTER</strong>
-      <small>Manage and prepare market data.</small>
-    </button>
-    <button class="tool-card" data-tool="Statistics">
-      <div class="tool-icon">▥</div><strong>STATISTICS</strong>
-      <small>Review quantitative performance metrics.</small>
-    </button>
-    <button class="tool-card" data-tool="Research Lab">
-      <div class="tool-icon">⌬</div><strong>RESEARCH LAB</strong>
-      <small>Explore ideas and research workflows.</small>
-    </button>
+    <button class="tool-card" data-tool="Strategy Builder"><div class="tool-icon">⌘</div><strong>STRATEGY BUILDER</strong><small>Define and organize trading rules.</small></button>
+    <button class="tool-card" data-tool="Backtesting"><div class="tool-icon">◷</div><strong>BACKTESTING</strong><small>Test strategies on historical market data.</small></button>
+    <button class="tool-card" data-tool="Optimization"><div class="tool-icon">⌁</div><strong>OPTIMIZATION</strong><small>Explore strategy parameters and settings.</small></button>
+    <button class="tool-card" data-tool="Data Center"><div class="tool-icon">▤</div><strong>DATA CENTER</strong><small>Manage and prepare market data.</small></button>
+    <button class="tool-card" data-tool="Statistics"><div class="tool-icon">▥</div><strong>STATISTICS</strong><small>Review quantitative performance metrics.</small></button>
+    <button class="tool-card" data-tool="Research Lab"><div class="tool-icon">⌬</div><strong>RESEARCH LAB</strong><small>Explore ideas and research workflows.</small></button>
   </div>
   <p class="note">Research tools are being developed in stages. No live market connection or backtesting engine is active yet.</p>
 </section>
@@ -196,10 +182,12 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
     <h2>STRATEGY BUILDER</h2>
     <p class="muted">Create, organize and manage your trading strategy definitions.</p>
   </div>
+
   <div class="form-panel">
     <h3 id="form-heading">STRATEGY OVERVIEW</h3>
     <form id="strategy-form">
       <input type="hidden" id="strategy-id">
+
       <div class="field">
         <label for="strategy-name">STRATEGY NAME *</label>
         <input id="strategy-name" type="text" maxlength="70" placeholder="e.g. London Session Gold Scalping" required>
@@ -208,160 +196,49 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
         <label for="strategy-description">DESCRIPTION</label>
         <textarea id="strategy-description" maxlength="500" placeholder="Describe the idea behind this strategy..."></textarea>
       </div>
+
       <div class="form-grid">
-        <div class="field">
-          <label for="market">MARKET</label>
-          <select id="market"><option value="XAUUSD">XAUUSD</option></select>
-        </div>
-        <div class="field">
-          <label for="instrument">INSTRUMENT TYPE</label>
-          <select id="instrument"><option value="CFD">CFD</option></select>
-        </div>
-        <div class="field">
-          <label for="style">TRADING STYLE</label>
-          <select id="style">
-            <option value="Scalping">Scalping</option>
-            <option value="Day Trading">Day Trading</option>
-            <option value="Swing Trading">Swing Trading</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="direction">TRADE DIRECTION</label>
-          <select id="direction">
-            <option value="Both">Long & Short</option>
-            <option value="Long">Long only</option>
-            <option value="Short">Short only</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="timeframe">PRIMARY TIMEFRAME</label>
-          <select id="timeframe">
-            <option value="1 minute">1 Minute</option>
-            <option value="3 minutes">3 Minutes</option>
-            <option value="5 minutes" selected>5 Minutes</option>
-            <option value="15 minutes">15 Minutes</option>
-            <option value="30 minutes">30 Minutes</option>
-            <option value="1 hour">1 Hour</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="context-timeframe">CONTEXT TIMEFRAME</label>
-          <select id="context-timeframe">
-            <option value="5 minutes">5 Minutes</option>
-            <option value="15 minutes" selected>15 Minutes</option>
-            <option value="30 minutes">30 Minutes</option>
-            <option value="1 hour">1 Hour</option>
-            <option value="4 hours">4 Hours</option>
-            <option value="Daily">Daily</option>
-          </select>
-        </div>
+        <div class="field"><label for="market">MARKET</label><select id="market"><option value="XAUUSD">XAUUSD</option></select></div>
+        <div class="field"><label for="instrument">INSTRUMENT TYPE</label><select id="instrument"><option value="CFD">CFD</option></select></div>
+        <div class="field"><label for="style">TRADING STYLE</label><select id="style"><option value="Scalping">Scalping</option><option value="Day Trading">Day Trading</option><option value="Swing Trading">Swing Trading</option></select></div>
+        <div class="field"><label for="direction">TRADE DIRECTION</label><select id="direction"><option value="Both">Long & Short</option><option value="Long">Long only</option><option value="Short">Short only</option></select></div>
+        <div class="field"><label for="timeframe">PRIMARY TIMEFRAME</label><select id="timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option></select></div>
+        <div class="field"><label for="context-timeframe">CONTEXT TIMEFRAME</label><select id="context-timeframe"><option value="5 minutes">5 Minutes</option><option value="15 minutes" selected>15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option></select></div>
       </div>
 
+      <!-- MARKET STRUCTURE -->
       <div class="condition-group">
         <h3>MARKET STRUCTURE</h3>
         <div class="field">
-          <label class="check-label" for="ms-enabled">
-            <input type="checkbox" id="ms-enabled">
-            ENABLE MARKET STRUCTURE
-          </label>
+          <label class="check-label" for="ms-enabled"><input type="checkbox" id="ms-enabled"> ENABLE MARKET STRUCTURE</label>
           <p class="muted">Activate this group to define the market structure conditions for your strategy.</p>
         </div>
         <div id="ms-settings" class="condition-settings" hidden>
           <div class="form-grid">
-            <div class="field">
-              <label for="ms-direction">STRUCTURE DIRECTION</label>
-              <select id="ms-direction">
-                <option value="Any">Any direction</option>
-                <option value="Bullish">Bullish</option>
-                <option value="Bearish">Bearish</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ms-event">STRUCTURE EVENT</label>
-              <select id="ms-event">
-                <option value="HH_HL">Higher High & Higher Low</option>
-                <option value="LH_LL">Lower High & Lower Low</option>
-                <option value="BOS">Break of Structure (BOS)</option>
-                <option value="CHOCH">Change of Character (CHOCH)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ms-timeframe">STRUCTURE TIMEFRAME</label>
-              <select id="ms-timeframe">
-                <option value="1 minute">1 Minute</option>
-                <option value="3 minutes">3 Minutes</option>
-                <option value="5 minutes" selected>5 Minutes</option>
-                <option value="15 minutes">15 Minutes</option>
-                <option value="30 minutes">30 Minutes</option>
-                <option value="1 hour">1 Hour</option>
-                <option value="4 hours">4 Hours</option>
-                <option value="Daily">Daily</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ms-lookback">SWING LOOKBACK (CANDLES)</label>
-              <input id="ms-lookback" type="number" min="5" max="200" step="1" value="20">
-            </div>
-            <div class="field">
-              <label for="ms-confirmation">BREAK CONFIRMATION</label>
-              <select id="ms-confirmation">
-                <option value="Close">Candle close beyond swing</option>
-                <option value="Wick">Wick break</option>
-              </select>
-            </div>
+            <div class="field"><label for="ms-direction">STRUCTURE DIRECTION</label><select id="ms-direction"><option value="Any">Any direction</option><option value="Bullish">Bullish</option><option value="Bearish">Bearish</option></select></div>
+            <div class="field"><label for="ms-event">STRUCTURE EVENT</label><select id="ms-event"><option value="HH_HL">Higher High & Higher Low</option><option value="LH_LL">Lower High & Lower Low</option><option value="BOS">Break of Structure (BOS)</option><option value="CHOCH">Change of Character (CHOCH)</option></select></div>
+            <div class="field"><label for="ms-timeframe">STRUCTURE TIMEFRAME</label><select id="ms-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option></select></div>
+            <div class="field"><label for="ms-lookback">SWING LOOKBACK (CANDLES)</label><input id="ms-lookback" type="number" min="5" max="200" step="1" value="20"></div>
+            <div class="field"><label for="ms-confirmation">BREAK CONFIRMATION</label><select id="ms-confirmation"><option value="Close">Candle close beyond swing</option><option value="Wick">Wick break</option></select></div>
           </div>
-          <p class="structure-note">These settings define the condition. Actual market structure detection will be implemented with the historical data engine.</p>
+          <p class="structure-note">Actual market structure detection will be implemented with the historical data engine.</p>
         </div>
       </div>
 
+      <!-- LIQUIDITY -->
       <div class="condition-group">
         <h3>LIQUIDITY</h3>
         <div class="field">
-          <label class="check-label" for="liq-enabled">
-            <input type="checkbox" id="liq-enabled">
-            ENABLE LIQUIDITY
-          </label>
+          <label class="check-label" for="liq-enabled"><input type="checkbox" id="liq-enabled"> ENABLE LIQUIDITY</label>
           <p class="muted">Define which liquidity levels and liquidity events your strategy should look for.</p>
         </div>
         <div id="liq-settings" class="condition-settings" hidden>
           <div class="form-grid">
-            <div class="field">
-              <label for="liq-side">LIQUIDITY SIDE</label>
-              <select id="liq-side">
-                <option value="Any">Both sides</option>
-                <option value="Buy-side">Buy-side liquidity only</option>
-                <option value="Sell-side">Sell-side liquidity only</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="liq-event">LIQUIDITY EVENT</label>
-              <select id="liq-event">
-                <option value="Sweep">Liquidity sweep (take and reject the level)</option>
-                <option value="Touch">Level touch (price reaches the level)</option>
-                <option value="Break">Level break (price closes beyond the level)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="liq-timeframe">LIQUIDITY TIMEFRAME</label>
-              <select id="liq-timeframe">
-                <option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option>
-                <option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option>
-                <option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option>
-                <option value="4 hours">4 Hours</option><option value="Daily">Daily</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="liq-lookback">LEVEL LOOKBACK (CANDLES)</label>
-              <input id="liq-lookback" type="number" min="5" max="500" step="1" value="50">
-            </div>
-            <div class="field">
-              <label for="liq-confirmation">SWEEP CONFIRMATION</label>
-              <select id="liq-confirmation">
-                <option value="WickReject">Wick beyond level, then close back inside</option>
-                <option value="CloseBeyond">Candle close beyond level</option>
-                <option value="TouchOnly">Touch is sufficient</option>
-              </select>
-            </div>
+            <div class="field"><label for="liq-side">LIQUIDITY SIDE</label><select id="liq-side"><option value="Any">Both sides</option><option value="Buy-side">Buy-side liquidity only</option><option value="Sell-side">Sell-side liquidity only</option></select></div>
+            <div class="field"><label for="liq-event">LIQUIDITY EVENT</label><select id="liq-event"><option value="Sweep">Liquidity sweep (take and reject the level)</option><option value="Touch">Level touch (price reaches the level)</option><option value="Break">Level break (price closes beyond the level)</option></select></div>
+            <div class="field"><label for="liq-timeframe">LIQUIDITY TIMEFRAME</label><select id="liq-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option></select></div>
+            <div class="field"><label for="liq-lookback">LEVEL LOOKBACK (CANDLES)</label><input id="liq-lookback" type="number" min="5" max="500" step="1" value="50"></div>
+            <div class="field"><label for="liq-confirmation">SWEEP CONFIRMATION</label><select id="liq-confirmation"><option value="WickReject">Wick beyond level, then close back inside</option><option value="CloseBeyond">Candle close beyond level</option><option value="TouchOnly">Touch is sufficient</option></select></div>
           </div>
 
           <p class="subsection-title">LIQUIDITY LEVELS — SELECT ALL THAT APPLY</p>
@@ -372,7 +249,6 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="EQH">Equal Highs (EQH)</label>
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="EQL">Equal Lows (EQL)</label>
           </div>
-
           <div class="subsection-title">PREVIOUS PERIOD LEVELS</div>
           <div class="check-grid">
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="PDH">Previous Day High (PDH)</label>
@@ -380,7 +256,6 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="PWH">Previous Week High (PWH)</label>
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="PWL">Previous Week Low (PWL)</label>
           </div>
-
           <div class="subsection-title">CURRENT SESSION LEVELS</div>
           <div class="check-grid">
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="Asia High">Asia High</label>
@@ -390,7 +265,6 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="New York High">New York High</label>
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="New York Low">New York Low</label>
           </div>
-
           <div class="subsection-title">PREVIOUS SESSION LEVELS</div>
           <div class="check-grid">
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="Previous Asia High">Previous Asia High</label>
@@ -400,7 +274,6 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="Previous New York High">Previous New York High</label>
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="Previous New York Low">Previous New York Low</label>
           </div>
-
           <div class="subsection-title">RANGE LIQUIDITY CONCEPTS</div>
           <div class="check-grid">
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="BSL">Buy-Side Liquidity (BSL)</label>
@@ -409,91 +282,147 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
             <label class="check-option"><input class="liq-level-choice" type="checkbox" value="ERL">External Range Liquidity (ERL)</label>
           </div>
 
-          <p class="subsection-title">SESSION DEFINITIONS</p>
+          <p class="subsection-title">SESSION DEFINITIONS & TIMEZONE CONVERSION</p>
           <div class="form-grid">
-            <div class="field">
-              <label for="session-timezone">SESSION TIMEZONE</label>
+            <div class="field"><label for="session-timezone">DISPLAY TIMEZONE</label>
               <select id="session-timezone">
+                <option value="Asia/Damascus">Asia/Damascus</option>
                 <option value="UTC">UTC</option>
                 <option value="Europe/London">Europe/London</option>
                 <option value="America/New_York">America/New_York</option>
-                <option value="Asia/Dubai">Asia/Dubai</option>
                 <option value="Asia/Riyadh">Asia/Riyadh</option>
-                <option value="Asia/Damascus">Asia/Damascus</option>
-                <option value="Broker">Broker / Chart Time</option>
+                <option value="Asia/Dubai">Asia/Dubai</option>
+                <option value="Asia/Tokyo">Asia/Tokyo</option>
               </select>
             </div>
+            <div class="field"><label for="session-date">TRADING DATE</label><input id="session-date" type="date"></div>
+          </div>
+
+          <p class="subsection-title">SESSION WINDOWS — LOCAL SESSION TIME</p>
+          <div class="form-grid">
+            <div class="field"><label for="asia-zone">ASIA SESSION TIMEZONE</label><select id="asia-zone"><option value="Asia/Tokyo">Asia/Tokyo</option><option value="Asia/Dubai">Asia/Dubai</option><option value="UTC">UTC</option></select></div>
             <div class="field"><label for="asia-start">ASIA START</label><input id="asia-start" type="time" value="00:00"></div>
             <div class="field"><label for="asia-end">ASIA END</label><input id="asia-end" type="time" value="08:00"></div>
+            <div class="field"><label for="london-zone">LONDON SESSION TIMEZONE</label><input id="london-zone" value="Europe/London" readonly></div>
             <div class="field"><label for="london-start">LONDON START</label><input id="london-start" type="time" value="08:00"></div>
             <div class="field"><label for="london-end">LONDON END</label><input id="london-end" type="time" value="16:00"></div>
-            <div class="field"><label for="ny-start">NEW YORK START</label><input id="ny-start" type="time" value="13:00"></div>
-            <div class="field"><label for="ny-end">NEW YORK END</label><input id="ny-end" type="time" value="22:00"></div>
+            <div class="field"><label for="ny-zone">NEW YORK SESSION TIMEZONE</label><input id="ny-zone" value="America/New_York" readonly></div>
+            <div class="field"><label for="ny-start">NEW YORK START</label><input id="ny-start" type="time" value="08:00"></div>
+            <div class="field"><label for="ny-end">NEW YORK END</label><input id="ny-end" type="time" value="17:00"></div>
           </div>
-          <p class="structure-note">Session hours are configurable and must match the selected timezone or broker chart time. Daylight-saving changes may require session-hour adjustments when using a fixed UTC schedule.</p>
-          <p class="structure-note">These selections define strategy conditions only. Actual liquidity level calculation and sweep detection require historical OHLC data and a tested market-data engine.</p>
+          <div class="time-preview" id="session-preview" aria-live="polite">
+            <div>Choose a trading date to calculate session times.</div>
+          </div>
+          <p class="structure-note">Session windows are configurable trading windows, not official stock-exchange opening hours. Each session uses its own timezone and daylight-saving rules. Display times are converted for the selected trading date.</p>
+          <p class="structure-note">Actual liquidity level calculation and sweep detection require historical OHLC data and a tested market-data engine.</p>
         </div>
       </div>
 
+      <!-- FVG -->
       <div class="condition-group">
         <h3>FAIR VALUE GAP (FVG)</h3>
         <div class="field">
-          <label class="check-label" for="fvg-enabled">
-            <input type="checkbox" id="fvg-enabled">
-            ENABLE FAIR VALUE GAP
-          </label>
+          <label class="check-label" for="fvg-enabled"><input type="checkbox" id="fvg-enabled"> ENABLE FAIR VALUE GAP</label>
           <p class="muted">Define imbalance zones as a separate setup condition. FVG is related to, but not identical to, IRL.</p>
         </div>
         <div id="fvg-settings" class="condition-settings" hidden>
           <div class="form-grid">
-            <div class="field">
-              <label for="fvg-direction">FVG DIRECTION</label>
-              <select id="fvg-direction">
-                <option value="Any">Any direction</option>
-                <option value="Bullish">Bullish FVG</option>
-                <option value="Bearish">Bearish FVG</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fvg-timeframe">FVG TIMEFRAME</label>
-              <select id="fvg-timeframe">
-                <option value="1 minute">1 Minute</option>
-                <option value="3 minutes">3 Minutes</option>
-                <option value="5 minutes" selected>5 Minutes</option>
-                <option value="15 minutes">15 Minutes</option>
-                <option value="30 minutes">30 Minutes</option>
-                <option value="1 hour">1 Hour</option>
-                <option value="4 hours">4 Hours</option>
-                <option value="Daily">Daily</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fvg-min-gap">MINIMUM GAP SIZE (PRICE POINTS)</label>
-              <input id="fvg-min-gap" type="number" min="0" max="100000" step="0.01" value="0">
-            </div>
-            <div class="field">
-              <label for="fvg-status">FVG STATUS</label>
-              <select id="fvg-status">
-                <option value="Unmitigated">Unmitigated only</option>
-                <option value="PartiallyMitigated">Partially mitigated</option>
-                <option value="Any">Any detected FVG</option>
-                <option value="Filled">Fully filled</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fvg-entry-zone">PRICE INTERACTION</label>
-              <select id="fvg-entry-zone">
-                <option value="Touch">Price touches FVG</option>
-                <option value="Midpoint">Price reaches 50% midpoint</option>
-                <option value="FullFill">Price fully fills FVG</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fvg-lookback">FVG SEARCH LOOKBACK (CANDLES)</label>
-              <input id="fvg-lookback" type="number" min="3" max="2000" step="1" value="100">
-            </div>
+            <div class="field"><label for="fvg-direction">FVG DIRECTION</label><select id="fvg-direction"><option value="Any">Any direction</option><option value="Bullish">Bullish FVG</option><option value="Bearish">Bearish FVG</option></select></div>
+            <div class="field"><label for="fvg-timeframe">FVG TIMEFRAME</label><select id="fvg-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option></select></div>
+            <div class="field"><label for="fvg-min-gap">MINIMUM GAP SIZE (PRICE POINTS)</label><input id="fvg-min-gap" type="number" min="0" max="100000" step="0.01" value="0"></div>
+            <div class="field"><label for="fvg-status">FVG STATUS</label><select id="fvg-status"><option value="Unmitigated">Unmitigated only</option><option value="PartiallyMitigated">Partially mitigated</option><option value="Any">Any detected FVG</option><option value="Filled">Fully filled</option></select></div>
+            <div class="field"><label for="fvg-entry-zone">PRICE INTERACTION</label><select id="fvg-entry-zone"><option value="Touch">Price touches FVG</option><option value="Midpoint">Price reaches 50% midpoint</option><option value="FullFill">Price fully fills FVG</option></select></div>
+            <div class="field"><label for="fvg-lookback">FVG SEARCH LOOKBACK (CANDLES)</label><input id="fvg-lookback" type="number" min="3" max="2000" step="1" value="100"></div>
           </div>
-          <p class="structure-note">FVG is defined using a three-candle imbalance model. The settings are stored now; actual FVG identification, mitigation tracking and validation will be implemented in the historical OHLC engine.</p>
+          <p class="structure-note">FVG uses a three-candle imbalance model. Actual identification and mitigation tracking require the historical OHLC engine.</p>
+        </div>
+      </div>
+
+      <!-- POWER OF THREE -->
+      <div class="condition-group">
+        <h3>POWER OF THREE (PO3)</h3>
+        <div class="field">
+          <label class="check-label" for="po3-enabled"><input type="checkbox" id="po3-enabled"> ENABLE POWER OF THREE</label>
+          <p class="muted">Define the required Accumulation → Manipulation → Distribution sequence.</p>
+        </div>
+        <div id="po3-settings" class="condition-settings" hidden>
+          <div class="form-grid">
+            <div class="field"><label for="po3-direction">PO3 DIRECTION</label><select id="po3-direction"><option value="Any">Any direction</option><option value="Bullish">Bullish PO3</option><option value="Bearish">Bearish PO3</option></select></div>
+            <div class="field"><label for="po3-timeframe">PO3 TIMEFRAME</label><select id="po3-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option></select></div>
+            <div class="field"><label for="po3-accumulation">ACCUMULATION RANGE TYPE</label><select id="po3-accumulation"><option value="Session Range">Session Range</option><option value="Fixed Lookback">Fixed Lookback</option><option value="Consolidation">Consolidation</option></select></div>
+            <div class="field"><label for="po3-lookback">ACCUMULATION LOOKBACK (CANDLES)</label><input id="po3-lookback" type="number" min="5" max="500" value="20"></div>
+            <div class="field"><label for="po3-min-range">MINIMUM RANGE (PRICE POINTS)</label><input id="po3-min-range" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="po3-max-range">MAXIMUM RANGE (PRICE POINTS, 0 = NO LIMIT)</label><input id="po3-max-range" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label for="po3-manipulation">MANIPULATION TYPE</label><select id="po3-manipulation"><option value="Either">Sweep High or Low</option><option value="Sweep High">Sweep High</option><option value="Sweep Low">Sweep Low</option></select></div>
+            <div class="field"><label for="po3-manip-confirm">MANIPULATION CONFIRMATION</label><select id="po3-manip-confirm"><option value="Wick Rejection">Wick Rejection</option><option value="Close Back Inside">Close Back Inside</option><option value="Displacement">Displacement</option></select></div>
+            <div class="field"><label for="po3-distribution">DISTRIBUTION CONFIRMATION</label><select id="po3-distribution"><option value="BOS">Break of Structure (BOS)</option><option value="Displacement">Displacement</option><option value="Candle Close">Candle Close</option></select></div>
+            <div class="field"><label for="po3-session">PO3 SESSION</label><select id="po3-session"><option value="Any">Any Session</option><option value="Asia">Asia</option><option value="London">London</option><option value="New York">New York</option></select></div>
+          </div>
+          <div class="field">
+            <label class="check-label" for="po3-sequence"><input type="checkbox" id="po3-sequence" checked> REQUIRE ALL THREE PHASES IN SEQUENCE</label>
+          </div>
+          <div class="field">
+            <label class="check-label" for="po3-alignment"><input type="checkbox" id="po3-alignment" checked> REQUIRE DISTRIBUTION DIRECTION ALIGNMENT</label>
+          </div>
+          <p class="structure-note">PO3 phase detection and sequence validation will require historical OHLC data. These settings currently define and store the intended rules.</p>
+        </div>
+      </div>
+
+      <!-- OPEN PRICE ALIGNMENT -->
+      <div class="condition-group">
+        <h3>OPEN PRICE ALIGNMENT</h3>
+        <div class="field">
+          <label class="check-label" for="open-enabled"><input type="checkbox" id="open-enabled"> ENABLE OPEN PRICE ALIGNMENT</label>
+          <p class="muted">Evaluate the actual entry price against the enabled opening price levels after all other setup confirmations.</p>
+        </div>
+        <div id="open-settings" class="condition-settings" hidden>
+          <div class="field">
+            <label class="check-label" for="daily-open-enabled"><input type="checkbox" id="daily-open-enabled" checked> USE DAILY OPEN</label>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="daily-open-zone">DAILY OPEN TIMEZONE</label>
+              <select id="daily-open-zone">
+                <option value="Asia/Damascus">Asia/Damascus</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option><option value="Asia/Riyadh">Asia/Riyadh</option><option value="Asia/Dubai">Asia/Dubai</option>
+              </select>
+            </div>
+            <div class="field"><label for="daily-open-time">DAILY OPEN TIME</label><input id="daily-open-time" type="time" value="00:00"></div>
+          </div>
+          <div class="field">
+            <label class="check-label" for="london-open-enabled"><input type="checkbox" id="london-open-enabled" checked> USE LONDON OPEN</label>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="london-open-zone">LONDON OPEN TIMEZONE</label><input id="london-open-zone" value="Europe/London" readonly></div>
+            <div class="field"><label for="london-open-time">LONDON SESSION OPEN TIME</label><input id="london-open-time" type="time" value="08:00"></div>
+          </div>
+          <div class="time-preview">
+            <div><strong>LONG RULE:</strong> Entry price must be BELOW every enabled opening level.</div>
+            <div><strong>SHORT RULE:</strong> Entry price must be ABOVE every enabled opening level.</div>
+            <div><strong>IMPORTANT:</strong> If both levels are enabled, both conditions must be satisfied. A price between the levels is rejected.</div>
+          </div>
+          <p class="structure-note">This is the specified contrarian alignment rule. Actual opening prices and entry filtering require market OHLC data and an execution/backtesting engine.</p>
+        </div>
+      </div>
+
+      <!-- PREMIUM & DISCOUNT -->
+      <div class="condition-group">
+        <h3>PREMIUM & DISCOUNT ZONES</h3>
+        <div class="field">
+          <label class="check-label" for="pd-enabled"><input type="checkbox" id="pd-enabled"> ENABLE PREMIUM & DISCOUNT</label>
+          <p class="muted">Restrict long setups to Discount and short setups to Premium within a defined range.</p>
+        </div>
+        <div id="pd-settings" class="condition-settings" hidden>
+          <div class="form-grid">
+            <div class="field"><label for="pd-source">RANGE SOURCE</label><select id="pd-source"><option value="Swing High-Low">Swing High-Low</option><option value="Previous Day">Previous Day</option><option value="Previous Session">Previous Session</option><option value="Fixed Lookback">Fixed Lookback</option></select></div>
+            <div class="field"><label for="pd-timeframe">RANGE TIMEFRAME</label><select id="pd-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option></select></div>
+            <div class="field"><label for="pd-lookback">RANGE LOOKBACK (CANDLES)</label><input id="pd-lookback" type="number" min="5" max="2000" value="50"></div>
+            <div class="field"><label for="pd-equilibrium">EQUILIBRIUM LEVEL (%)</label><input id="pd-equilibrium" type="number" min="1" max="99" step="1" value="50"></div>
+          </div>
+          <div class="time-preview">
+            <div><strong>LONG:</strong> Discount zone only (below Equilibrium).</div>
+            <div><strong>SHORT:</strong> Premium zone only (above Equilibrium).</div>
+            <div><strong>EQUILIBRIUM:</strong> Default midpoint at 50%.</div>
+          </div>
+          <p class="structure-note">Premium and Discount boundaries require a valid high/low range from historical OHLC data. OTE is not included in this version.</p>
         </div>
       </div>
 
@@ -509,7 +438,7 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
     <h3>SAVED STRATEGIES</h3>
     <div id="saved-list"><p class="empty-state">Loading saved strategies...</p></div>
   </div>
-  <p class="note">Version 1 stores strategy drafts in this browser on this device. These drafts are not synchronized to a cloud database.</p>
+  <p class="note">Strategies are stored locally in this browser on this device. They are not synchronized to a cloud database.</p>
 </section>
 
 <section id="tool-page" class="screen">
@@ -526,6 +455,11 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 </div>
 
 <script>
+"use strict";
+
+/* -------------------------------------------------------
+   SCREEN NAVIGATION AND WELCOME LAMP
+------------------------------------------------------- */
 const lamp=document.getElementById("lamp");
 const toggle=document.getElementById("toggle");
 const hint=document.getElementById("lamp-hint");
@@ -584,27 +518,27 @@ document.getElementById("exit-dashboard").addEventListener("click",function(){
   showScreen(welcome);
 });
 
-/* Strategy Builder local storage */
+/* -------------------------------------------------------
+   STRATEGY BUILDER AND LOCAL STORAGE
+------------------------------------------------------- */
 const STORAGE_KEY="blackWolfStrategiesV1";
 const form=document.getElementById("strategy-form");
 const savedList=document.getElementById("saved-list");
 const message=document.getElementById("form-message");
 
-const msEnabled=document.getElementById("ms-enabled");
-const msSettings=document.getElementById("ms-settings");
-const liqEnabled=document.getElementById("liq-enabled");
-const liqSettings=document.getElementById("liq-settings");
-const fvgEnabled=document.getElementById("fvg-enabled");
-const fvgSettings=document.getElementById("fvg-settings");
+const conditionIds=[
+  ["ms-enabled","ms-settings"],
+  ["liq-enabled","liq-settings"],
+  ["fvg-enabled","fvg-settings"],
+  ["po3-enabled","po3-settings"],
+  ["open-enabled","open-settings"],
+  ["pd-enabled","pd-settings"]
+];
 
-msEnabled.addEventListener("change",function(){
-  msSettings.hidden=!msEnabled.checked;
-});
-liqEnabled.addEventListener("change",function(){
-  liqSettings.hidden=!liqEnabled.checked;
-});
-fvgEnabled.addEventListener("change",function(){
-  fvgSettings.hidden=!fvgEnabled.checked;
+conditionIds.forEach(([checkId,settingsId])=>{
+  const check=document.getElementById(checkId);
+  const settings=document.getElementById(settingsId);
+  check.addEventListener("change",()=>settings.hidden=!check.checked);
 });
 
 function getCheckedLiquidityLevels(){
@@ -616,6 +550,10 @@ function setCheckedLiquidityLevels(levels){
     input.checked=selected.has(input.value);
   });
 }
+function val(id){return document.getElementById(id).value}
+function setVal(id,value){document.getElementById(id).value=value}
+function checked(id){return document.getElementById(id).checked}
+function setChecked(id,value){document.getElementById(id).checked=value===true}
 
 function getStrategies(){
   try{
@@ -625,7 +563,6 @@ function getStrategies(){
     return [];
   }
 }
-
 function storeStrategies(items){
   try{
     localStorage.setItem(STORAGE_KEY,JSON.stringify(items));
@@ -636,17 +573,131 @@ function storeStrategies(items){
   }
 }
 
+/* -------------------------------------------------------
+   TIMEZONE CONVERSION
+   Converts a local wall-clock date/time in one IANA zone
+   into another IANA zone. DST rules come from Intl.
+------------------------------------------------------- */
+function dateParts(dateString){
+  const parts=dateString.split("-").map(Number);
+  return {year:parts[0],month:parts[1],day:parts[2]};
+}
+function timeParts(timeString){
+  const parts=timeString.split(":").map(Number);
+  return {hour:parts[0]||0,minute:parts[1]||0};
+}
+function dateStringFromParts(year,month,day){
+  return String(year).padStart(4,"0")+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+}
+function addDays(dateString,amount){
+  const p=dateParts(dateString);
+  const d=new Date(Date.UTC(p.year,p.month-1,p.day+amount));
+  return dateStringFromParts(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate());
+}
+function getZonedParts(timestamp,timeZone){
+  const formatter=new Intl.DateTimeFormat("en-GB",{
+    timeZone,
+    year:"numeric",month:"2-digit",day:"2-digit",
+    hour:"2-digit",minute:"2-digit",second:"2-digit",
+    hourCycle:"h23"
+  });
+  const result={};
+  formatter.formatToParts(new Date(timestamp)).forEach(part=>{
+    if(part.type!=="literal")result[part.type]=Number(part.value);
+  });
+  return {
+    year:result.year,month:result.month,day:result.day,
+    hour:result.hour,minute:result.minute,second:result.second
+  };
+}
+function wallTimeToTimestamp(dateString,timeString,timeZone){
+  const d=dateParts(dateString);
+  const t=timeParts(timeString);
+  const desired=Date.UTC(d.year,d.month-1,d.day,t.hour,t.minute,0);
+  let guess=desired;
+  for(let i=0;i<5;i++){
+    const actual=getZonedParts(guess,timeZone);
+    const represented=Date.UTC(actual.year,actual.month-1,actual.day,actual.hour,actual.minute,actual.second);
+    const difference=desired-represented;
+    if(difference===0)break;
+    guess+=difference;
+  }
+  return guess;
+}
+function formatInZone(timestamp,timeZone){
+  return new Intl.DateTimeFormat("en-GB",{
+    timeZone,
+    weekday:"short",day:"2-digit",month:"short",
+    hour:"2-digit",minute:"2-digit",hourCycle:"h23"
+  }).format(new Date(timestamp));
+}
+function validateTimeZone(zone){
+  try{
+    new Intl.DateTimeFormat("en-US",{timeZone:zone});
+    return true;
+  }catch(error){
+    return false;
+  }
+}
+function getSessionDisplay(){
+  const date=val("session-date");
+  const displayZone=val("session-timezone");
+  if(!date)return "Choose a trading date to calculate session times.";
+  if(!validateTimeZone(displayZone))return "Invalid display timezone.";
+  const sessions=[
+    {name:"Asia",zone:val("asia-zone"),start:val("asia-start"),end:val("asia-end")},
+    {name:"London",zone:"Europe/London",start:val("london-start"),end:val("london-end")},
+    {name:"New York",zone:"America/New_York",start:val("ny-start"),end:val("ny-end")}
+  ];
+  const lines=[];
+  sessions.forEach(session=>{
+    if(!validateTimeZone(session.zone)||!session.start||!session.end){
+      lines.push("<div><strong>"+session.name+":</strong> Invalid session definition.</div>");
+      return;
+    }
+    let endDate=date;
+    if(session.end<=session.start)endDate=addDays(date,1);
+    const start=wallTimeToTimestamp(date,session.start,session.zone);
+    const end=wallTimeToTimestamp(endDate,session.end,session.zone);
+    lines.push("<div><strong>"+session.name+":</strong> "+formatInZone(start,displayZone)+" → "+formatInZone(end,displayZone)+" <span style='color:#827772'>("+session.zone+")</span></div>");
+  });
+  return lines.join("");
+}
+function updateSessionPreview(){
+  const preview=document.getElementById("session-preview");
+  preview.innerHTML=getSessionDisplay();
+}
+function setDefaultTradingDate(){
+  const now=new Date();
+  const localDate=dateStringFromParts(now.getFullYear(),now.getMonth()+1,now.getDate());
+  setVal("session-date",localDate);
+}
+[
+  "session-date","session-timezone","asia-zone","asia-start","asia-end",
+  "london-start","london-end","ny-start","ny-end"
+].forEach(id=>{
+  document.getElementById(id).addEventListener("change",updateSessionPreview);
+});
+
+/* -------------------------------------------------------
+   FORM RESET
+------------------------------------------------------- */
 function resetForm(){
   form.reset();
-  document.getElementById("strategy-id").value="";
+  setVal("strategy-id","");
   document.getElementById("form-heading").textContent="STRATEGY OVERVIEW";
   document.getElementById("save-button").textContent="SAVE STRATEGY";
-  msSettings.hidden=true;
-  liqSettings.hidden=true;
-  fvgSettings.hidden=true;
+  conditionIds.forEach(([checkId,settingsId])=>{
+    document.getElementById(settingsId).hidden=true;
+  });
+  setDefaultTradingDate();
+  updateSessionPreview();
   message.textContent="";
 }
 
+/* -------------------------------------------------------
+   SAVED STRATEGIES DISPLAY
+------------------------------------------------------- */
 function renderStrategies(){
   const items=getStrategies();
   if(items.length===0){
@@ -662,7 +713,7 @@ function renderStrategies(){
     top.className="saved-top";
     const name=document.createElement("div");
     name.className="saved-name";
-    name.textContent=item.name;
+    name.textContent=item.name||"Unnamed Strategy";
     const tag=document.createElement("span");
     tag.className="demo";
     tag.textContent="DRAFT";
@@ -670,7 +721,7 @@ function renderStrategies(){
 
     const meta=document.createElement("p");
     meta.className="saved-meta";
-    meta.textContent=item.market+" · "+item.style+" · "+item.timeframe;
+    meta.textContent=(item.market||"XAUUSD")+" · "+(item.style||"Scalping")+" · "+(item.timeframe||"5 minutes");
 
     const desc=document.createElement("p");
     desc.className="saved-description";
@@ -678,12 +729,10 @@ function renderStrategies(){
 
     const actions=document.createElement("div");
     actions.className="saved-actions";
-
     const edit=document.createElement("button");
     edit.className="secondary-btn";
     edit.textContent="EDIT";
     edit.addEventListener("click",()=>editStrategy(item.id));
-
     const remove=document.createElement("button");
     remove.className="danger-btn";
     remove.textContent="DELETE";
@@ -695,145 +744,275 @@ function renderStrategies(){
   });
 }
 
-form.addEventListener("submit",function(event){
-  event.preventDefault();
-
-  const name=document.getElementById("strategy-name").value.trim();
-  if(!name){
-    message.textContent="Please enter a strategy name.";
-    return;
-  }
-
+/* -------------------------------------------------------
+   COLLECT ALL STRATEGY SETTINGS
+------------------------------------------------------- */
+function collectStrategy(){
   const marketStructure={
-    enabled:msEnabled.checked,
-    direction:document.getElementById("ms-direction").value,
-    event:document.getElementById("ms-event").value,
-    timeframe:document.getElementById("ms-timeframe").value,
-    lookback:Number(document.getElementById("ms-lookback").value),
-    confirmation:document.getElementById("ms-confirmation").value
+    enabled:checked("ms-enabled"),
+    direction:val("ms-direction"),
+    event:val("ms-event"),
+    timeframe:val("ms-timeframe"),
+    lookback:Number(val("ms-lookback")),
+    confirmation:val("ms-confirmation")
   };
 
-  if(marketStructure.enabled){
-    if(!Number.isInteger(marketStructure.lookback)||
-       marketStructure.lookback<5||
-       marketStructure.lookback>200){
-      message.textContent="Swing Lookback must be a whole number between 5 and 200.";
-      return;
+  const sessions={
+    displayTimezone:val("session-timezone"),
+    tradingDate:val("session-date"),
+    timezone:val("session-timezone"),
+    asia:{
+      timezone:val("asia-zone"),
+      start:val("asia-start"),
+      end:val("asia-end")
+    },
+    london:{
+      timezone:"Europe/London",
+      start:val("london-start"),
+      end:val("london-end")
+    },
+    newYork:{
+      timezone:"America/New_York",
+      start:val("ny-start"),
+      end:val("ny-end")
     }
-  }
+  };
 
   const liquidity={
-    enabled:liqEnabled.checked,
-    side:document.getElementById("liq-side").value,
+    enabled:checked("liq-enabled"),
+    side:val("liq-side"),
     levelSource:"Multiple",
-    event:document.getElementById("liq-event").value,
-    timeframe:document.getElementById("liq-timeframe").value,
-    lookback:Number(document.getElementById("liq-lookback").value),
-    confirmation:document.getElementById("liq-confirmation").value,
+    event:val("liq-event"),
+    timeframe:val("liq-timeframe"),
+    lookback:Number(val("liq-lookback")),
+    confirmation:val("liq-confirmation"),
     selectedLevels:getCheckedLiquidityLevels(),
-    sessions:{
-      timezone:document.getElementById("session-timezone").value,
-      asia:{start:document.getElementById("asia-start").value,end:document.getElementById("asia-end").value},
-      london:{start:document.getElementById("london-start").value,end:document.getElementById("london-end").value},
-      newYork:{start:document.getElementById("ny-start").value,end:document.getElementById("ny-end").value}
-    }
+    sessions:sessions
   };
 
   const fvg={
-    enabled:fvgEnabled.checked,
-    direction:document.getElementById("fvg-direction").value,
-    timeframe:document.getElementById("fvg-timeframe").value,
-    minGap:Number(document.getElementById("fvg-min-gap").value),
-    status:document.getElementById("fvg-status").value,
-    entryZone:document.getElementById("fvg-entry-zone").value,
-    lookback:Number(document.getElementById("fvg-lookback").value)
+    enabled:checked("fvg-enabled"),
+    direction:val("fvg-direction"),
+    timeframe:val("fvg-timeframe"),
+    minGap:Number(val("fvg-min-gap")),
+    status:val("fvg-status"),
+    entryZone:val("fvg-entry-zone"),
+    lookback:Number(val("fvg-lookback"))
   };
 
-  if(fvg.enabled){
-    if(!Number.isFinite(fvg.minGap)||fvg.minGap<0||fvg.minGap>100000){
-      message.textContent="FVG minimum gap must be between 0 and 100000 price points.";
-      return;
-    }
-    if(!Number.isInteger(fvg.lookback)||fvg.lookback<3||fvg.lookback>2000){
-      message.textContent="FVG Lookback must be a whole number between 3 and 2000.";
-      return;
-    }
-  }
+  const powerOfThree={
+    enabled:checked("po3-enabled"),
+    direction:val("po3-direction"),
+    timeframe:val("po3-timeframe"),
+    accumulationType:val("po3-accumulation"),
+    lookback:Number(val("po3-lookback")),
+    minRange:Number(val("po3-min-range")),
+    maxRange:Number(val("po3-max-range")),
+    manipulation:val("po3-manipulation"),
+    manipulationConfirmation:val("po3-manip-confirm"),
+    distributionConfirmation:val("po3-distribution"),
+    session:val("po3-session"),
+    requireSequence:checked("po3-sequence"),
+    requireDirectionAlignment:checked("po3-alignment")
+  };
 
-  if(liquidity.enabled){
-    if(!Number.isInteger(liquidity.lookback)||
-       liquidity.lookback<5||
-       liquidity.lookback>500){
-      message.textContent="Liquidity Lookback must be a whole number between 5 and 500.";
-      return;
+  const openPriceAlignment={
+    enabled:checked("open-enabled"),
+    dailyOpen:{
+      enabled:checked("daily-open-enabled"),
+      timezone:val("daily-open-zone"),
+      time:val("daily-open-time")
+    },
+    londonOpen:{
+      enabled:checked("london-open-enabled"),
+      timezone:"Europe/London",
+      time:val("london-open-time")
+    },
+    rule:{
+      long:"Entry price must be below every enabled opening level",
+      short:"Entry price must be above every enabled opening level",
+      evaluation:"After all other setup confirmations, at actual entry price",
+      requireAllEnabledLevels:true
     }
-  }
+  };
 
-  const items=getStrategies();
-  const id=document.getElementById("strategy-id").value;
-  const existing=items.findIndex(item=>item.id===id);
-  const oldStrategy=existing>=0?items[existing]:{};
+  const premiumDiscount={
+    enabled:checked("pd-enabled"),
+    rangeSource:val("pd-source"),
+    timeframe:val("pd-timeframe"),
+    lookback:Number(val("pd-lookback")),
+    equilibrium:Number(val("pd-equilibrium")),
+    longRule:"Discount only",
+    shortRule:"Premium only"
+  };
 
-  const strategy={
-    ...oldStrategy,
-    id:id||("bw-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)),
-    name:name,
-    description:document.getElementById("strategy-description").value.trim(),
-    market:document.getElementById("market").value,
-    instrument:document.getElementById("instrument").value,
-    style:document.getElementById("style").value,
-    direction:document.getElementById("direction").value,
-    timeframe:document.getElementById("timeframe").value,
-    contextTimeframe:document.getElementById("context-timeframe").value,
-    marketStructure:marketStructure,
-    liquidity:liquidity,
-    fvg:fvg,
+  return {
+    name:val("strategy-name").trim(),
+    description:val("strategy-description").trim(),
+    market:val("market"),
+    instrument:val("instrument"),
+    style:val("style"),
+    direction:val("direction"),
+    timeframe:val("timeframe"),
+    contextTimeframe:val("context-timeframe"),
+    marketStructure,
+    liquidity,
+    fvg,
+    powerOfThree,
+    openPriceAlignment,
+    premiumDiscount,
     updatedAt:new Date().toISOString()
   };
+}
 
-  if(existing>=0){
-    items[existing]=strategy;
-  }else{
-    items.unshift(strategy);
+/* -------------------------------------------------------
+   VALIDATION
+------------------------------------------------------- */
+function validateStrategy(s){
+  if(!s.name){
+    message.textContent="Please enter a strategy name.";
+    return false;
   }
+  if(s.marketStructure.enabled){
+    const n=s.marketStructure.lookback;
+    if(!Number.isInteger(n)||n<5||n>200){
+      message.textContent="Swing Lookback must be a whole number between 5 and 200.";
+      return false;
+    }
+  }
+  if(s.liquidity.enabled){
+    const n=s.liquidity.lookback;
+    if(!Number.isInteger(n)||n<5||n>500){
+      message.textContent="Liquidity Lookback must be a whole number between 5 and 500.";
+      return false;
+    }
+  }
+  if(s.fvg.enabled){
+    if(!Number.isFinite(s.fvg.minGap)||s.fvg.minGap<0||s.fvg.minGap>100000){
+      message.textContent="FVG minimum gap must be between 0 and 100000 price points.";
+      return false;
+    }
+    if(!Number.isInteger(s.fvg.lookback)||s.fvg.lookback<3||s.fvg.lookback>2000){
+      message.textContent="FVG Lookback must be a whole number between 3 and 2000.";
+      return false;
+    }
+  }
+  if(s.powerOfThree.enabled){
+    const p=s.powerOfThree;
+    if(!Number.isInteger(p.lookback)||p.lookback<5||p.lookback>500){
+      message.textContent="PO3 Lookback must be a whole number between 5 and 500.";
+      return false;
+    }
+    if(!Number.isFinite(p.minRange)||p.minRange<0||!Number.isFinite(p.maxRange)||p.maxRange<0){
+      message.textContent="PO3 range values must be zero or positive numbers.";
+      return false;
+    }
+    if(p.maxRange>0&&p.maxRange<p.minRange){
+      message.textContent="PO3 maximum range cannot be smaller than minimum range.";
+      return false;
+    }
+  }
+  if(s.premiumDiscount.enabled){
+    const p=s.premiumDiscount;
+    if(!Number.isInteger(p.lookback)||p.lookback<5||p.lookback>2000){
+      message.textContent="Premium & Discount Lookback must be between 5 and 2000.";
+      return false;
+    }
+    if(!Number.isInteger(p.equilibrium)||p.equilibrium<1||p.equilibrium>99){
+      message.textContent="Equilibrium must be a whole number between 1 and 99.";
+      return false;
+    }
+  }
+  if(s.liquidity.enabled){
+    const ss=s.liquidity.sessions;
+    if(!ss.tradingDate){
+      message.textContent="Please select a trading date for session conversion.";
+      return false;
+    }
+    const zones=[ss.displayTimezone,ss.asia.timezone,ss.london.timezone,ss.newYork.timezone];
+    if(!zones.every(validateTimeZone)){
+      message.textContent="One of the selected session timezones is invalid.";
+      return false;
+    }
+  }
+  if(s.openPriceAlignment.enabled){
+    const o=s.openPriceAlignment;
+    if(!o.dailyOpen.enabled&&!o.londonOpen.enabled){
+      message.textContent="Enable Daily Open, London Open, or both.";
+      return false;
+    }
+    if(o.dailyOpen.enabled&&!validateTimeZone(o.dailyOpen.timezone)){
+      message.textContent="Invalid Daily Open timezone.";
+      return false;
+    }
+  }
+  return true;
+}
+
+/* -------------------------------------------------------
+   SAVE OR UPDATE STRATEGY
+------------------------------------------------------- */
+form.addEventListener("submit",function(event){
+  event.preventDefault();
+
+  const data=collectStrategy();
+  if(!validateStrategy(data))return;
+
+  const items=getStrategies();
+  const id=val("strategy-id");
+  const existing=items.findIndex(item=>item.id===id);
+  const oldStrategy=existing>=0?items[existing]:{};
+  const strategy={
+    ...oldStrategy,
+    ...data,
+    id:id||("bw-"+Date.now()+"-"+Math.random().toString(36).slice(2,7))
+  };
+
+  if(existing>=0)items[existing]=strategy;
+  else items.unshift(strategy);
 
   if(storeStrategies(items)){
-    message.textContent=existing>=0?"Strategy updated successfully.":"Strategy saved successfully.";
+    const successMessage=existing>=0?"Strategy updated successfully.":"Strategy saved successfully.";
     resetForm();
+    message.textContent=successMessage;
     renderStrategies();
   }
 });
 
+/* -------------------------------------------------------
+   EDIT AND RESTORE STRATEGY
+   Includes backward compatibility with earlier saved data.
+------------------------------------------------------- */
 function editStrategy(id){
   const item=getStrategies().find(s=>s.id===id);
   if(!item)return;
 
-  document.getElementById("strategy-id").value=item.id;
-  document.getElementById("strategy-name").value=item.name||"";
-  document.getElementById("strategy-description").value=item.description||"";
-  document.getElementById("market").value=item.market||"XAUUSD";
-  document.getElementById("instrument").value=item.instrument||"CFD";
-  document.getElementById("style").value=item.style||"Scalping";
-  document.getElementById("direction").value=item.direction||"Both";
-  document.getElementById("timeframe").value=item.timeframe||"5 minutes";
-  document.getElementById("context-timeframe").value=item.contextTimeframe||"15 minutes";
+  setVal("strategy-id",item.id);
+  setVal("strategy-name",item.name||"");
+  setVal("strategy-description",item.description||"");
+  setVal("market",item.market||"XAUUSD");
+  setVal("instrument",item.instrument||"CFD");
+  setVal("style",item.style||"Scalping");
+  setVal("direction",item.direction||"Both");
+  setVal("timeframe",item.timeframe||"5 minutes");
+  setVal("context-timeframe",item.contextTimeframe||"15 minutes");
 
   const ms=item.marketStructure||{};
-  msEnabled.checked=ms.enabled===true;
-  document.getElementById("ms-direction").value=ms.direction||"Any";
-  document.getElementById("ms-event").value=ms.event||"HH_HL";
-  document.getElementById("ms-timeframe").value=ms.timeframe||"5 minutes";
-  document.getElementById("ms-lookback").value=ms.lookback||20;
-  document.getElementById("ms-confirmation").value=ms.confirmation||"Close";
-  msSettings.hidden=!msEnabled.checked;
+  setChecked("ms-enabled",ms.enabled);
+  setVal("ms-direction",ms.direction||"Any");
+  setVal("ms-event",ms.event||"HH_HL");
+  setVal("ms-timeframe",ms.timeframe||"5 minutes");
+  setVal("ms-lookback",ms.lookback||20);
+  setVal("ms-confirmation",ms.confirmation||"Close");
+  document.getElementById("ms-settings").hidden=!ms.enabled;
 
   const liq=item.liquidity||{};
-  liqEnabled.checked=liq.enabled===true;
-  document.getElementById("liq-side").value=liq.side||"Any";
-  document.getElementById("liq-event").value=liq.event||"Sweep";
-  document.getElementById("liq-timeframe").value=liq.timeframe||"5 minutes";
-  document.getElementById("liq-lookback").value=liq.lookback||50;
-  document.getElementById("liq-confirmation").value=liq.confirmation||"WickReject";
+  setChecked("liq-enabled",liq.enabled);
+  setVal("liq-side",liq.side||"Any");
+  setVal("liq-event",liq.event||"Sweep");
+  setVal("liq-timeframe",liq.timeframe||"5 minutes");
+  setVal("liq-lookback",liq.lookback||50);
+  setVal("liq-confirmation",liq.confirmation||"WickReject");
 
   let savedLevels=Array.isArray(liq.selectedLevels)?liq.selectedLevels.slice():[];
   if(savedLevels.length===0&&liq.levelSource){
@@ -852,32 +1031,74 @@ function editStrategy(id){
   setCheckedLiquidityLevels(savedLevels);
 
   const sessions=liq.sessions||{};
-  document.getElementById("session-timezone").value=sessions.timezone||"UTC";
-  document.getElementById("asia-start").value=(sessions.asia&&sessions.asia.start)||"00:00";
-  document.getElementById("asia-end").value=(sessions.asia&&sessions.asia.end)||"08:00";
-  document.getElementById("london-start").value=(sessions.london&&sessions.london.start)||"08:00";
-  document.getElementById("london-end").value=(sessions.london&&sessions.london.end)||"16:00";
-  document.getElementById("ny-start").value=(sessions.newYork&&sessions.newYork.start)||"13:00";
-  document.getElementById("ny-end").value=(sessions.newYork&&sessions.newYork.end)||"22:00";
-  liqSettings.hidden=!liqEnabled.checked;
+  const oldTimezone=sessions.timezone||"UTC";
+  setVal("session-timezone",sessions.displayTimezone||oldTimezone);
+  setVal("session-date",sessions.tradingDate||dateStringFromParts(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate()));
+  setVal("asia-zone",(sessions.asia&&sessions.asia.timezone)||"Asia/Tokyo");
+  setVal("asia-start",(sessions.asia&&sessions.asia.start)||"00:00");
+  setVal("asia-end",(sessions.asia&&sessions.asia.end)||"08:00");
+  setVal("london-start",(sessions.london&&sessions.london.start)||"08:00");
+  setVal("london-end",(sessions.london&&sessions.london.end)||"16:00");
+  setVal("ny-start",(sessions.newYork&&sessions.newYork.start)||"08:00");
+  setVal("ny-end",(sessions.newYork&&sessions.newYork.end)||"17:00");
+  document.getElementById("liq-settings").hidden=!liq.enabled;
 
   const fvg=item.fvg||{};
-  fvgEnabled.checked=fvg.enabled===true;
-  document.getElementById("fvg-direction").value=fvg.direction||"Any";
-  document.getElementById("fvg-timeframe").value=fvg.timeframe||"5 minutes";
-  document.getElementById("fvg-min-gap").value=(fvg.minGap!==undefined?fvg.minGap:0);
-  document.getElementById("fvg-status").value=fvg.status||"Unmitigated";
-  document.getElementById("fvg-entry-zone").value=fvg.entryZone||"Touch";
-  document.getElementById("fvg-lookback").value=fvg.lookback||100;
-  fvgSettings.hidden=!fvgEnabled.checked;
+  setChecked("fvg-enabled",fvg.enabled);
+  setVal("fvg-direction",fvg.direction||"Any");
+  setVal("fvg-timeframe",fvg.timeframe||"5 minutes");
+  setVal("fvg-min-gap",fvg.minGap!==undefined?fvg.minGap:0);
+  setVal("fvg-status",fvg.status||"Unmitigated");
+  setVal("fvg-entry-zone",fvg.entryZone||"Touch");
+  setVal("fvg-lookback",fvg.lookback||100);
+  document.getElementById("fvg-settings").hidden=!fvg.enabled;
+
+  const po3=item.powerOfThree||{};
+  setChecked("po3-enabled",po3.enabled);
+  setVal("po3-direction",po3.direction||"Any");
+  setVal("po3-timeframe",po3.timeframe||"5 minutes");
+  setVal("po3-accumulation",po3.accumulationType||"Session Range");
+  setVal("po3-lookback",po3.lookback||20);
+  setVal("po3-min-range",po3.minRange!==undefined?po3.minRange:0);
+  setVal("po3-max-range",po3.maxRange!==undefined?po3.maxRange:0);
+  setVal("po3-manipulation",po3.manipulation||"Either");
+  setVal("po3-manip-confirm",po3.manipulationConfirmation||"Wick Rejection");
+  setVal("po3-distribution",po3.distributionConfirmation||"BOS");
+  setVal("po3-session",po3.session||"Any");
+  setChecked("po3-sequence",po3.requireSequence!==false);
+  setChecked("po3-alignment",po3.requireDirectionAlignment!==false);
+  document.getElementById("po3-settings").hidden=!po3.enabled;
+
+  const op=item.openPriceAlignment||{};
+  setChecked("open-enabled",op.enabled);
+  const daily=op.dailyOpen||{};
+  const london=op.londonOpen||{};
+  setChecked("daily-open-enabled",daily.enabled!==false);
+  setVal("daily-open-zone",daily.timezone||"Asia/Damascus");
+  setVal("daily-open-time",daily.time||"00:00");
+  setChecked("london-open-enabled",london.enabled!==false);
+  setVal("london-open-time",london.time||"08:00");
+  document.getElementById("open-settings").hidden=!op.enabled;
+
+  const pd=item.premiumDiscount||{};
+  setChecked("pd-enabled",pd.enabled);
+  setVal("pd-source",pd.rangeSource||"Swing High-Low");
+  setVal("pd-timeframe",pd.timeframe||"5 minutes");
+  setVal("pd-lookback",pd.lookback||50);
+  setVal("pd-equilibrium",pd.equilibrium||50);
+  document.getElementById("pd-settings").hidden=!pd.enabled;
 
   document.getElementById("form-heading").textContent="EDIT STRATEGY";
   document.getElementById("save-button").textContent="UPDATE STRATEGY";
   message.textContent="Editing selected strategy.";
+  updateSessionPreview();
   document.getElementById("strategy-name").focus();
   window.scrollTo(0,0);
 }
 
+/* -------------------------------------------------------
+   DELETE STRATEGY
+------------------------------------------------------- */
 function deleteStrategy(id){
   if(!confirm("Delete this saved strategy? This cannot be undone."))return;
   const items=getStrategies().filter(s=>s.id!==id);
@@ -887,7 +1108,12 @@ function deleteStrategy(id){
   }
 }
 
+/* -------------------------------------------------------
+   INITIALIZE
+------------------------------------------------------- */
 document.getElementById("new-strategy").addEventListener("click",resetForm);
+setDefaultTradingDate();
+updateSessionPreview();
 renderStrategies();
 </script>
 </body>
