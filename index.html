@@ -160,7 +160,7 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <button class="lamp" id="lamp" aria-label="Enter BLACK WOLF" disabled><svg viewBox="0 0 48 48"><path d="M16 29 C16 24 11 21 11 15 A13 13 0 0 1 37 15 C37 21 32 24 32 29 Z"/><path d="M17 34 H31 M19 39 H29 M21 43 H27"/><path d="M24 2 V0 M5 15 H2 M46 15 H43"/></svg></button>
 <button class="toggle" id="toggle">TURN LIGHT ON</button>
 <p class="lamp-label">LIGHT CONTROL</p>
-<p class="hint" id="lamp-hint">Turn on the light to unlock access. Then tap the lamp to enter.</p>
+<p class="hint" id="lamp-hint">Turn on the light to enter BLACK WOLF.</p>
 </div>
 </section>
 
@@ -544,17 +544,15 @@ window.scrollTo(0,0);
 toggle.addEventListener("click",function(){
 const isOn=lamp.classList.toggle("on");
 if(isOn){
-lamp.disabled=false;
+lamp.disabled=true;
 toggle.textContent="TURN LIGHT OFF";
-hint.textContent="Light activated. Tap the lamp itself to enter BLACK WOLF.";
+hint.textContent="Light activated. Entering BLACK WOLF...";
+showScreen(dashboard);
 }else{
 lamp.disabled=true;
 toggle.textContent="TURN LIGHT ON";
-hint.textContent="Turn on the light to unlock access. Then tap the lamp to enter.";
+hint.textContent="Turn on the light to enter BLACK WOLF.";
 }
-});
-lamp.addEventListener("click",function(){
-if(lamp.classList.contains("on"))showScreen(dashboard);
 });
 
 document.querySelectorAll(".tool-card").forEach(card=>{
@@ -589,7 +587,7 @@ document.getElementById("exit-dashboard").addEventListener("click",function(){
 lamp.classList.remove("on");
 lamp.disabled=true;
 toggle.textContent="TURN LIGHT ON";
-hint.textContent="Turn on the light to unlock access. Then tap the lamp to enter.";
+hint.textContent="Turn on the light to enter BLACK WOLF.";
 showScreen(welcome);
 });
 
