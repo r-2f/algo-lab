@@ -306,7 +306,7 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <div class="field"><label for="po3-max-range">MAXIMUM RANGE (PRICE POINTS, 0 = NO LIMIT)</label><input id="po3-max-range" type="number" min="0" step="0.01" value="0"></div>
 <div class="field"><label for="po3-manipulation">MANIPULATION TYPE</label><select id="po3-manipulation"><option value="Either">Sweep High or Low</option><option value="Sweep High">Sweep High</option><option value="Sweep Low">Sweep Low</option></select></div>
 <div class="field"><label for="po3-manip-confirm">MANIPULATION CONFIRMATION</label><select id="po3-manip-confirm"><option value="Wick Rejection">Wick Rejection</option><option value="Close Back Inside">Close Back Inside</option><option value="Displacement">Displacement</option></select></div>
-<div class="field"><label for="po3-distribution">DISTRIBUTION CONFIRMATION</label><select id="po3-distribution"><option value="BOS">Break of Structure (BOS)</option><option value="Displacement">Displacement</option><option value="Candle Close">Candle Close</option></select></div>
+<div class="field"><label for="po3-distribution">DISTRIBUTION CONFIRMATION</label><select id="po3-distribution"><option value="BOS">Break of Structure (BOS)</option><option value="Displacement">Displacement</option><option value="Candle Close">Candle Close</option><option value="Long Wick / Price Rejection">Long Wick / Price Rejection</option></select></div>
 <div class="field"><label for="po3-session">PO3 SESSION</label><select id="po3-session"><option value="Any">Any Session</option><option value="Asia">Asia</option><option value="London">London</option><option value="New York">New York</option></select></div>
 </div>
 <div class="time-preview">
@@ -370,8 +370,6 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <div class="field"><label for="ob-liquidity-source">LIQUIDITY SWEEP SOURCE</label><select id="ob-liquidity-source"><option value="Any">Any supported source</option><option value="Swing High/Low">Swing High / Swing Low</option><option value="Old High/Low">Old High / Old Low</option></select></div>
 <div class="field"><label for="ob-swing-lookback">SWING / LEVEL LOOKBACK (CANDLES)</label><input id="ob-swing-lookback" type="number" min="5" max="500" value="20"></div>
 <div class="field"><label for="ob-bos-confirmation">BOS CONFIRMATION</label><select id="ob-bos-confirmation"><option value="Close">Candle close beyond previous high/low</option><option value="Wick">Wick break beyond previous high/low</option></select></div>
-<div class="field"><label for="ob-displacement-method">DISPLACEMENT MEASUREMENT</label><select id="ob-displacement-method"><option value="ATR">Candle body relative to ATR</option><option value="Points">Minimum candle body in price points</option></select></div>
-<div class="field"><label for="ob-displacement-threshold">DISPLACEMENT THRESHOLD</label><input id="ob-displacement-threshold" type="number" min="0.01" max="100000" step="0.01" value="1.5"></div>
 <div class="field"><label for="ob-fvg-min-size">MINIMUM REQUIRED FVG SIZE (PRICE POINTS)</label><input id="ob-fvg-min-size" type="number" min="0" max="100000" step="0.01" value="0"></div>
 <div class="field"><label for="ob-candle-rule">ORDER BLOCK CANDLE SELECTION</label><select id="ob-candle-rule"><option value="Last Opposing Candle">Last opposing candle before displacement</option><option value="Last Opposing Candle Before BOS">Last opposing candle before BOS / displacement</option></select></div>
 <div class="field"><label for="ob-retracement-method">RETRACEMENT / ENTRY METHOD</label><select id="ob-retracement-method"><option value="Zone Touch">Any touch inside the OB zone</option><option value="50% Midpoint">50% midpoint of the OB zone</option><option value="Proximal Line">Proximal line of the OB zone</option></select></div>
@@ -620,6 +618,8 @@ normalized.powerOfThree.requireSequence=true;
 /* Preserve the four-stage Order Block rule for old and new records. */
 normalized.orderBlocks.sequenceMandatory=true;
 normalized.orderBlocks.standaloneOrderBlockAllowed=false;
+delete normalized.orderBlocks.displacementMethod;
+delete normalized.orderBlocks.displacementThreshold;
 normalized.orderBlocks.requiredSequence=[
 "Liquidity Sweep",
 "Break of Structure",
@@ -895,8 +895,7 @@ longRule:"Discount only",shortRule:"Premium only"
 const orderBlocks={
 enabled:checked("ob-enabled"),direction:val("ob-direction"),timeframe:val("ob-timeframe"),
 liquiditySource:val("ob-liquidity-source"),swingLookback:Number(val("ob-swing-lookback")),
-bosConfirmation:val("ob-bos-confirmation"),displacementMethod:val("ob-displacement-method"),
-displacementThreshold:Number(val("ob-displacement-threshold")),
+bosConfirmation:val("ob-bos-confirmation"),
 minimumFvgSize:Number(val("ob-fvg-min-size")),candleSelectionRule:val("ob-candle-rule"),
 retracementMethod:val("ob-retracement-method"),status:val("ob-status"),
 requiredSequence:["Liquidity Sweep","Break of Structure","Displacement + FVG","Order Block Retracement"],
@@ -997,9 +996,6 @@ if(s.orderBlocks.enabled){
 const o=s.orderBlocks;
 if(!isIntegerInRange(o.swingLookback,5,500)){
 message.textContent="Order Block Swing / Level Lookback must be a whole number between 5 and 500.";return false;
-}
-if(!isNumberInRange(o.displacementThreshold,0.01,100000)){
-message.textContent="Order Block displacement threshold must be greater than 0 and no more than 100000.";return false;
 }
 if(!isNumberInRange(o.minimumFvgSize,0,100000)){
 message.textContent="Order Block minimum FVG size must be between 0 and 100000.";return false;
@@ -1153,8 +1149,6 @@ setVal("ob-timeframe",ob.timeframe||"5 minutes");
 setVal("ob-liquidity-source",ob.liquiditySource||"Any");
 setVal("ob-swing-lookback",ob.swingLookback||20);
 setVal("ob-bos-confirmation",ob.bosConfirmation||"Close");
-setVal("ob-displacement-method",ob.displacementMethod||"ATR");
-setVal("ob-displacement-threshold",ob.displacementThreshold!==undefined?ob.displacementThreshold:1.5);
 setVal("ob-fvg-min-size",ob.minimumFvgSize!==undefined?ob.minimumFvgSize:0);
 setVal("ob-candle-rule",ob.candleSelectionRule||"Last Opposing Candle");
 setVal("ob-retracement-method",ob.retracementMethod||"Zone Touch");
