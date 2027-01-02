@@ -224,6 +224,10 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <label class="check-option"><input class="liq-level-choice" type="checkbox" value="Old High">Old High</label>
 <label class="check-option"><input class="liq-level-choice" type="checkbox" value="Old Low">Old Low</label>
 </div>
+<p class="subsection-title">DAILY OPEN LEVEL</p>
+<div class="check-grid">
+<label class="check-option"><input class="liq-level-choice" type="checkbox" value="Daily Open">Daily Open (17:00 New York)</label>
+</div>
 <p class="subsection-title">CURRENT SESSION LEVELS</p>
 <div class="check-grid">
 <label class="check-option"><input class="liq-level-choice" type="checkbox" value="Asia High">Asia High</label>
@@ -265,7 +269,7 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <option value="Africa/Cairo">Africa/Cairo</option>
 </select></div>
 <input type="hidden" id="session-date">
-<div class="time-preview" id="session-preview" aria-live="polite"><div>Session opening times will appear here.</div></div>
+<div class="time-preview" id="session-preview" aria-live="polite"><div>Session opening times and Daily Open will appear here.</div></div>
 <p class="structure-note">Session reference timezones are handled internally. Opening times are automatically converted to the selected display timezone, including daylight-saving changes where applicable.</p>
 <p class="structure-note">Actual liquidity level calculation and sweep detection require historical OHLC data and a tested market-data engine.</p>
 </div>
@@ -326,7 +330,7 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <div><strong>SHORT RULE:</strong> Actual entry price must be ABOVE every enabled session opening level.</div>
 <div><strong>REQUIREMENT:</strong> If both sessions are enabled, both conditions must be satisfied. A price between the two levels is rejected.</div>
 </div>
-<p class="structure-note">Asia Session is the strategy's Daily Open reference. Opening prices are shared with the Session Openings settings above; no separate timezone or clock-time fields are used here. Actual entry filtering requires market OHLC data and an execution/backtesting engine.</p>
+<p class="structure-note">Asia Session and London Session are independent opening levels used by this filter. Daily Open is a separate market-day reference and is available independently in Liquidity. Actual entry filtering requires market OHLC data and an execution/backtesting engine.</p>
 </div>
 </div>
 
@@ -596,6 +600,13 @@ normalized.liquidity.selectedLevels=[];
 if(!normalized.liquidity.sessions||typeof normalized.liquidity.sessions!=="object"){
 normalized.liquidity.sessions={};
 }
+normalized.liquidity.sessions={
+...normalized.liquidity.sessions,
+asia:{timezone:"Asia/Tokyo",open:"09:00"},
+london:{timezone:"Europe/London",open:"08:00"},
+newYork:{timezone:"America/New_York",open:"08:00"},
+dailyOpen:{timezone:"America/New_York",open:"17:00"}
+};
 if(!Array.isArray(normalized.fundamentalMacro.categories)){
 normalized.fundamentalMacro.categories=[];
 }
@@ -710,18 +721,29 @@ const displayZone=val("session-timezone");
 if(!date)return '<div>Session opening times are being prepared.</div>';
 if(!validateTimeZone(displayZone))return '<div>Invalid display timezone. Please choose a valid timezone.</div>';
 
+function findEventOnDisplayDate(displayDate,timeString,sourceZone,displayZone){
+for(let offset=-2;offset<=2;offset++){
+const sourceDate=addDays(displayDate,offset);
+const result=wallTimeToTimestamp(sourceDate,timeString,sourceZone);
+if(!result.timestamp)continue;
+const shown=getZonedParts(result.timestamp,displayZone);
+if(dateStringFromParts(shown.year,shown.month,shown.day)===displayDate)return result;
+}
+return {status:"unavailable",timestamp:null};
+}
 const sessions=[
-{name:"Asia Session",zone:"Asia/Tokyo",open:"00:00"},
+{name:"Daily Open",zone:"America/New_York",open:"17:00"},
+{name:"Asia Session",zone:"Asia/Tokyo",open:"09:00"},
 {name:"London Session",zone:"Europe/London",open:"08:00"},
 {name:"New York Session",zone:"America/New_York",open:"08:00"}
 ];
 const lines=[
-'<div class="session-preview-heading">SESSION OPENINGS · '+escapeHTML(displayZone)+'</div>'
+'<div class="session-preview-heading">MARKET OPENINGS · '+escapeHTML(displayZone)+'</div>'
 ];
 sessions.forEach(session=>{
-const result=wallTimeToTimestamp(date,session.open,session.zone);
+const result=findEventOnDisplayDate(date,session.open,session.zone,displayZone);
 if(result.status==="nonexistent"||!result.timestamp){
-lines.push('<div class="session-preview-row"><div class="session-original"><strong>'+escapeHTML(session.name)+'</strong><br>Unavailable because this local time does not exist on the selected date.</div></div>');
+lines.push('<div class="session-preview-row"><div class="session-original"><strong>'+escapeHTML(session.name)+'</strong><br>Unavailable for this display date.</div></div>');
 return;
 }
 const ambiguity=result.status==="ambiguous"?' · DST repeated time: earlier occurrence selected':'';
@@ -822,9 +844,10 @@ timeframe:val("ms-timeframe"),lookback:Number(val("ms-lookback")),confirmation:v
 
 const sessions={
 displayTimezone:val("session-timezone"),tradingDate:val("session-date"),
-asia:{timezone:"Asia/Tokyo",open:"00:00"},
+asia:{timezone:"Asia/Tokyo",open:"09:00"},
 london:{timezone:"Europe/London",open:"08:00"},
-newYork:{timezone:"America/New_York",open:"08:00"}
+newYork:{timezone:"America/New_York",open:"08:00"},
+dailyOpen:{timezone:"America/New_York",open:"17:00"}
 };
 
 const liquidity={
@@ -858,7 +881,8 @@ long:"Actual entry price must be below every enabled session opening level",
 short:"Actual entry price must be above every enabled session opening level",
 evaluation:"After all other setup confirmations, at actual entry price",
 requireAllEnabledLevels:true,
-asiaSessionIsDailyOpenReference:true
+asiaSessionIsDailyOpenReference:false,
+dailyOpenIsSeparateReference:true
 }
 };
 
