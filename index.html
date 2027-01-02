@@ -111,6 +111,28 @@ h1{font-size:clamp(34px,8vw,56px);letter-spacing:8px;font-weight:500;margin-bott
 .ob-step strong{display:block;color:#d4b68e;margin-bottom:4px;font-size:10px;letter-spacing:1px}
 .macro-note{padding:13px;background:#100f13;border:1px solid #59443b;border-radius:8px;color:#cbbdb3;font-size:11px;line-height:1.8;margin:12px 0}
 footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#786b65;font-size:9px;letter-spacing:3px;margin-top:25px}
+/* DATA CENTER */
+#data-center-page{flex-direction:column;padding:35px 0}
+.dc-heading{margin:24px 0 20px}.dc-heading h2{font-size:23px;letter-spacing:2px;font-weight:500;margin-bottom:9px}
+.dc-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.dc-stat,.dc-panel{padding:16px;border:1px solid #443039;border-radius:10px;background:#141317}
+.dc-stat span{display:block;color:#9b8982;font-size:9px;letter-spacing:1.5px;margin-bottom:9px}
+.dc-stat strong{font-size:14px;color:#e1c49d;font-weight:500}
+.dc-stat small{display:block;color:#817571;font-size:10px;margin-top:7px;line-height:1.5}
+.dc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.dc-tab{padding:12px 8px;border:1px solid #493940;border-radius:7px;background:#100f13;color:#b9aaa1;font-size:10px;letter-spacing:.7px}
+.dc-tab.active{border-color:#b99a72;background:#261820;color:#f0d8b7}
+.dc-view{display:none}.dc-view.active{display:block}
+.dc-panel{margin:12px 0}.dc-panel h3{font-size:13px;letter-spacing:1.5px;color:#d4b68e;margin-bottom:12px}
+.dc-panel p{font-size:11px;color:#a99b96;line-height:1.8}
+.dc-status{display:inline-block;padding:6px 9px;border:1px solid #59443b;border-radius:20px;color:#c0a17b;font-size:9px;letter-spacing:1px;margin-top:12px}
+.dc-source{padding:14px;margin-top:10px;border:1px solid #393036;border-radius:8px;background:#100f13}
+.dc-source strong{display:block;font-size:12px;color:#e1d4c8;margin-bottom:5px}
+.dc-source small{display:block;color:#968982;font-size:10px;line-height:1.6}
+.dc-list{padding-left:17px;color:#a99b96;font-size:11px;line-height:2}
+.dc-progress{height:7px;background:#292327;border-radius:8px;overflow:hidden;margin:10px 0}.dc-progress span{display:block;width:0;height:100%;background:#b99a72}
+@media(min-width:650px){.dc-overview{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 @media(min-width:650px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-card{min-height:135px}.form-grid{grid-template-columns:1fr 1fr}.ob-sequence{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.check-grid{grid-template-columns:1fr}.page{padding:18px 15px}.brand{font-size:14px;letter-spacing:3px}.status{font-size:8px;letter-spacing:1px}h1{letter-spacing:5px}.subtitle{letter-spacing:3px}#welcome{padding:45px 0}.dash-heading h2{font-size:19px}.form-panel,.saved-panel,.condition-group{padding:16px}}
 </style>
@@ -449,6 +471,50 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <p class="note">Strategies are stored locally in this browser on this device. They are not synchronized to a cloud database.</p>
 </section>
 
+
+<section id="data-center-page" class="screen">
+<button class="back" id="back-data-center">← BACK TO RESEARCH CENTER</button>
+<div class="dc-heading"><p class="eyebrow">BLACK WOLF · DATA INFRASTRUCTURE</p><h2>DATA CENTER</h2><p class="muted">Central workspace for market data, historical archives, imports and data validation.</p></div>
+<div class="market-box"><p class="eyebrow">ACTIVE RESEARCH INSTRUMENT</p><h3>XAUUSD</h3><p>GOLD · CFD · DATA SOURCE NOT CONNECTED</p></div>
+<div class="dc-overview">
+<div class="dc-stat"><span>MARKET CONNECTION</span><strong>Not connected</strong><small>No live feed is active.</small></div>
+<div class="dc-stat"><span>HISTORICAL RECORDS</span><strong>0 loaded</strong><small>No historical dataset registered.</small></div>
+<div class="dc-stat"><span>DATA QUALITY</span><strong>Not checked</strong><small>Validation awaits imported data.</small></div>
+<div class="dc-stat"><span>DATA COVERAGE</span><strong>Unavailable</strong><small>No verified date range yet.</small></div>
+</div>
+<div class="dc-tabs" role="tablist" aria-label="Data Center sections">
+<button class="dc-tab active" data-dc-tab="market" role="tab" aria-selected="true">MARKET DATA</button>
+<button class="dc-tab" data-dc-tab="historical" role="tab" aria-selected="false">HISTORICAL</button>
+<button class="dc-tab" data-dc-tab="import" role="tab" aria-selected="false">DATA IMPORT</button>
+<button class="dc-tab" data-dc-tab="quality" role="tab" aria-selected="false">DATA QUALITY</button>
+<button class="dc-tab" data-dc-tab="coverage" role="tab" aria-selected="false">COVERAGE</button>
+</div>
+<div class="dc-view active" data-dc-view="market">
+<div class="dc-panel"><h3>MARKET DATA STATUS</h3><p>Live prices, Bid/Ask, spread and incoming candles will appear here after a verified market-data connection is implemented.</p><span class="dc-status">LIVE FEED · NOT AVAILABLE</span></div>
+<div class="dc-panel"><h3>BUILT-IN DATA SOURCES</h3><p>We will provide simple source selection where a provider is genuinely usable. Each source must be checked for access from Syria, registration, connectivity, costs, usage limits and XAUUSD CFD coverage before it is listed as ready.</p>
+<div class="dc-source"><strong>Built-in provider connections</strong><small>Provider research and connection adapters are not implemented yet. No provider is currently advertised as connected or verified.</small><span class="dc-status">INTEGRATION PLANNED</span></div>
+<div class="dc-source"><strong>Broker / Trading Platform</strong><small>Potential source category for broker-specific XAUUSD CFD prices. Compatibility and access will be assessed before implementation.</small><span class="dc-status">PLANNED</span></div>
+</div>
+</div>
+<div class="dc-view" data-dc-view="historical">
+<div class="dc-panel"><h3>HISTORICAL DATA LIBRARY</h3><p>Your validated OHLC datasets will be organized by instrument, source, timeframe and date range. The library is not connected to a storage or data engine yet.</p><div class="dc-source"><strong>No datasets registered</strong><small>Imported and verified datasets will be listed here, with their original source and timestamp information preserved.</small></div></div>
+<div class="dc-panel"><h3>SUPPORTED DATA STRUCTURE</h3><ul class="dc-list"><li>Instrument: XAUUSD CFD</li><li>Timeframes: 1m, 3m, 5m, 15m, 30m, 1h, 4h, Daily and Weekly (as available)</li><li>Standard fields: Timestamp, Open, High, Low, Close and Volume when supplied</li><li>Source identity and timezone metadata retained</li></ul></div>
+</div>
+<div class="dc-view" data-dc-view="import">
+<div class="dc-panel"><h3>IMPORT MARKET DATA</h3><p>CSV and MetaTrader HST are planned import formats. The import engine, file validation and conversion are not active yet, so files cannot be processed from this screen at this stage.</p><div class="dc-source"><strong>CSV IMPORT</strong><small>Planned: map timestamp and OHLC columns, identify delimiter and timestamp format, then normalize records.</small><span class="dc-status">IMPORT ENGINE · NOT IMPLEMENTED</span></div><div class="dc-source"><strong>MetaTrader HST</strong><small>Planned: read supported HST versions and convert records into the internal market-data format.</small><span class="dc-status">IMPORT ENGINE · NOT IMPLEMENTED</span></div></div>
+<div class="dc-panel"><h3>IMPORT WORKFLOW</h3><ul class="dc-list"><li>Select a file and identify its format.</li><li>Preview detected columns, timeframe and date range.</li><li>Normalize timestamps and OHLC values.</li><li>Run quality checks before registering the dataset.</li></ul></div>
+</div>
+<div class="dc-view" data-dc-view="quality">
+<div class="dc-panel"><h3>DATA QUALITY CONTROL</h3><p>Quality checks will run before a dataset becomes eligible for research or backtesting. No quality scan has been performed because no dataset is currently loaded.</p><span class="dc-status">NO DATASET TO SCAN</span></div>
+<div class="dc-panel"><h3>VALIDATION CHECKLIST</h3><ul class="dc-list"><li>Missing candles and timestamp gaps</li><li>Duplicate records</li><li>Invalid OHLC relationships or impossible values</li><li>Out-of-order timestamps and timezone inconsistencies</li><li>Unexpected timeframe intervals</li><li>Source and dataset integrity</li></ul></div>
+</div>
+<div class="dc-view" data-dc-view="coverage">
+<div class="dc-panel"><h3>HISTORICAL COVERAGE</h3><p>Coverage will summarize the actual available date range and timeframe continuity for each instrument and data source.</p><div class="dc-source"><strong>Available date range</strong><small>From: — &nbsp; To: —</small><div class="dc-progress"><span></span></div><small>No verified historical coverage available.</small></div></div>
+<div class="dc-panel"><h3>BACKTEST READINESS</h3><p>Before a backtest starts, BLACK WOLF will check whether the selected source contains enough valid data for the requested strategy, timeframe and test period. Different broker CFD feeds will remain separately identifiable because their prices may differ.</p><span class="dc-status">NOT ASSESSED · NO DATA</span></div>
+</div>
+<p class="note">Data Center interface foundation. Live feeds, provider integrations, file parsing, persistent datasets and automated quality checks will be implemented and tested in separate development stages.</p>
+</section>
+
 <section id="tool-page" class="screen">
 <button class="back" id="back-dashboard">← BACK TO RESEARCH CENTER</button>
 <div class="tool-panel"><p class="eyebrow">BLACK WOLF · XAUUSD</p><h3 id="tool-title">BACKTESTING</h3><p id="tool-description">This workspace is part of the BLACK WOLF development roadmap.</p><span class="coming">FOUNDATION IN PROGRESS</span></div>
@@ -467,9 +533,10 @@ const welcome=document.getElementById("welcome");
 const dashboard=document.getElementById("dashboard");
 const toolPage=document.getElementById("tool-page");
 const strategyPage=document.getElementById("strategy-page");
+const dataCenterPage=document.getElementById("data-center-page");
 
 function showScreen(screen){
-[welcome,dashboard,toolPage,strategyPage].forEach(s=>s.classList.remove("active"));
+[welcome,dashboard,toolPage,strategyPage,dataCenterPage].forEach(s=>s.classList.remove("active"));
 screen.classList.add("active");
 window.scrollTo(0,0);
 }
@@ -499,6 +566,11 @@ renderStrategies();
 showScreen(strategyPage);
 return;
 }
+if(name==="Data Center"){
+showDataCenterTab("market");
+showScreen(dataCenterPage);
+return;
+}
 document.getElementById("tool-title").textContent=name.toUpperCase();
 document.getElementById("tool-description").textContent=name+" is a planned workspace in BLACK WOLF. Its functions will be developed and tested in a later stage.";
 showScreen(toolPage);
@@ -506,6 +578,12 @@ showScreen(toolPage);
 });
 
 document.getElementById("back-dashboard").addEventListener("click",()=>showScreen(dashboard));
+document.getElementById("back-data-center").addEventListener("click",()=>showScreen(dashboard));
+function showDataCenterTab(name){
+document.querySelectorAll("[data-dc-tab]").forEach(tab=>{const active=tab.dataset.dcTab===name;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active));});
+document.querySelectorAll("[data-dc-view]").forEach(view=>view.classList.toggle("active",view.dataset.dcView===name));
+}
+document.querySelectorAll("[data-dc-tab]").forEach(tab=>tab.addEventListener("click",()=>showDataCenterTab(tab.dataset.dcTab)));
 document.getElementById("back-strategy").addEventListener("click",()=>showScreen(dashboard));
 document.getElementById("exit-dashboard").addEventListener("click",function(){
 lamp.classList.remove("on");
