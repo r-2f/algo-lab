@@ -719,13 +719,15 @@ return guess;
 }
 function dcBuildDataset(){
 const indexes={time:Number(val("dc-csv-time")),timepart:val("dc-csv-timepart")===""?null:Number(val("dc-csv-timepart")),open:Number(val("dc-csv-open")),high:Number(val("dc-csv-high")),low:Number(val("dc-csv-low")),close:Number(val("dc-csv-close")),volume:val("dc-csv-volume")===""?null:Number(val("dc-csv-volume"))};
-if(new Set([indexes.time,indexes.open,indexes.high,indexes.low,indexes.close]).size!==5)throw new Error("Timestamp, Open, High, Low and Close must use different columns.");
+if(new Set([indexes.time,indexes.open,indexes.high,indexes.low,indexes.close]).size!==5)throw new Error("Date/Timestamp, Open, High, Low and Close must use different columns.");
+if(indexes.timepart!==null&&[indexes.time,indexes.open,indexes.high,indexes.low,indexes.close].includes(indexes.timepart))throw new Error("The separate Time column must be different from the other selected columns.");
 const timezone=val("dc-csv-timezone"),candles=[],errors=[],seen=new Set();
 dcParsedRows.forEach(row=>{
 const rawTimestamp=String(row.values[indexes.time]??"")+(indexes.timepart===null?"":" "+String(row.values[indexes.timepart]??""));
 const timestamp=dcParseTimestamp(rawTimestamp,timezone);
 const open=dcParseNumber(row.values[indexes.open]),high=dcParseNumber(row.values[indexes.high]),low=dcParseNumber(row.values[indexes.low]),close=dcParseNumber(row.values[indexes.close]);
-const volume=indexes.volume===null?null:dcParseNumber(row.values[indexes.volume]);
+const volumeRaw=indexes.volume===null?"":String(row.values[indexes.volume]??"").trim();
+const volume=volumeRaw===""?null:dcParseNumber(volumeRaw);
 if(!Number.isFinite(timestamp)||!Number.isFinite(open)||!Number.isFinite(high)||!Number.isFinite(low)||!Number.isFinite(close)||(volume!==null&&(!Number.isFinite(volume)||volume<0))){
 if(errors.length<12)errors.push("Row "+row.line+": invalid timestamp or numeric OHLC/volume value.");return;
 }
