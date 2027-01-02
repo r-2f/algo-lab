@@ -510,7 +510,8 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <div class="field"><label for="dc-csv-file">SELECT CSV FILE</label><input id="dc-csv-file" type="file" accept=".csv,text/csv"></div>
 <div id="dc-csv-workflow" hidden>
 <div class="form-grid">
-<div class="field"><label for="dc-csv-time">TIMESTAMP COLUMN</label><select id="dc-csv-time"></select></div>
+<div class="field"><label for="dc-csv-time">DATE / TIMESTAMP COLUMN</label><select id="dc-csv-time"></select></div>
+<div class="field"><label for="dc-csv-timepart">SEPARATE TIME COLUMN (OPTIONAL)</label><select id="dc-csv-timepart"></select></div>
 <div class="field"><label for="dc-csv-open">OPEN COLUMN</label><select id="dc-csv-open"></select></div>
 <div class="field"><label for="dc-csv-high">HIGH COLUMN</label><select id="dc-csv-high"></select></div>
 <div class="field"><label for="dc-csv-low">LOW COLUMN</label><select id="dc-csv-low"></select></div>
@@ -717,11 +718,12 @@ guess+=desired-represented;
 return guess;
 }
 function dcBuildDataset(){
-const indexes={time:Number(val("dc-csv-time")),open:Number(val("dc-csv-open")),high:Number(val("dc-csv-high")),low:Number(val("dc-csv-low")),close:Number(val("dc-csv-close")),volume:val("dc-csv-volume")===""?null:Number(val("dc-csv-volume"))};
+const indexes={time:Number(val("dc-csv-time")),timepart:val("dc-csv-timepart")===""?null:Number(val("dc-csv-timepart")),open:Number(val("dc-csv-open")),high:Number(val("dc-csv-high")),low:Number(val("dc-csv-low")),close:Number(val("dc-csv-close")),volume:val("dc-csv-volume")===""?null:Number(val("dc-csv-volume"))};
 if(new Set([indexes.time,indexes.open,indexes.high,indexes.low,indexes.close]).size!==5)throw new Error("Timestamp, Open, High, Low and Close must use different columns.");
 const timezone=val("dc-csv-timezone"),candles=[],errors=[],seen=new Set();
 dcParsedRows.forEach(row=>{
-const timestamp=dcParseTimestamp(row.values[indexes.time],timezone);
+const rawTimestamp=String(row.values[indexes.time]??"")+(indexes.timepart===null?"":" "+String(row.values[indexes.timepart]??""));
+const timestamp=dcParseTimestamp(rawTimestamp,timezone);
 const open=dcParseNumber(row.values[indexes.open]),high=dcParseNumber(row.values[indexes.high]),low=dcParseNumber(row.values[indexes.low]),close=dcParseNumber(row.values[indexes.close]);
 const volume=indexes.volume===null?null:dcParseNumber(row.values[indexes.volume]);
 if(!Number.isFinite(timestamp)||!Number.isFinite(open)||!Number.isFinite(high)||!Number.isFinite(low)||!Number.isFinite(close)||(volume!==null&&(!Number.isFinite(volume)||volume<0))){
@@ -783,10 +785,11 @@ try{
 dcSetMessage("Reading CSV locally…",false);
 const raw=await file.text();const parsed=dcParseCSV(raw);
 dcCsvHeaders=parsed.headers;dcParsedRows=parsed.rows;dcCsvFileName=file.name;
-const patterns={time:[/time/,/date/,/timestamp/,/^datetime$/],open:[/^open$/,/\bo\b/],high:[/^high$/,/\bh\b/],low:[/^low$/,/\bl\b/],close:[/^close$/,/\bc$/],volume:[/^volume$/,/^vol$/,/^tick_volume$/]};
+const patterns={time:[/timestamp/,/^datetime$/, /date/,/time/],open:[/^open$/,/\bo\b/],high:[/^high$/,/\bh\b/],low:[/^low$/,/\bl\b/],close:[/^close$/,/\bc$/],volume:[/^volume$/,/^vol$/,/^tick_volume$/]};
 for(const key of ["time","open","high","low","close","volume"]){
 const chosen=dcGuessColumn(dcCsvHeaders,patterns[key]);
 dcFillColumnSelect("dc-csv-"+key,dcCsvHeaders,chosen,key==="volume");
+if(key==="time")dcFillColumnSelect("dc-csv-timepart",dcCsvHeaders,dcCsvHeaders.findIndex(h=>/^time$/i.test(h.trim())),true);
 }
 document.getElementById("dc-csv-workflow").hidden=false;
 document.getElementById("dc-csv-file-name").textContent=file.name;
