@@ -545,9 +545,14 @@ toggle.addEventListener("click",function(){
 const isOn=lamp.classList.toggle("on");
 if(isOn){
 lamp.disabled=true;
+toggle.disabled=true;
+toggle.textContent="LIGHT ON";
+hint.textContent="Welcome to BLACK WOLF...";
+setTimeout(function(){
+toggle.disabled=false;
 toggle.textContent="TURN LIGHT OFF";
-hint.textContent="Light activated. Entering BLACK WOLF...";
 showScreen(dashboard);
+},900);
 }else{
 lamp.disabled=true;
 toggle.textContent="TURN LIGHT ON";
