@@ -132,6 +132,11 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 .dc-list{padding-left:17px;color:#a99b96;font-size:11px;line-height:2}
 .dc-progress{height:7px;background:#292327;border-radius:8px;overflow:hidden;margin:10px 0}.dc-progress span{display:block;width:0;height:100%;background:#b99a72}
 @media(min-width:650px){.dc-overview{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.dc-panel .field{margin-top:14px}.dc-panel input[type=file]{width:100%;padding:12px;background:#0d0c10;border:1px solid #493940;border-radius:7px;color:#b9aaa1;font-size:11px}
+.dc-panel select{width:100%;padding:11px;background:#0d0c10;border:1px solid #493940;border-radius:7px;color:#eee8e2;font-size:12px}
+#dc-csv-preview table{border-collapse:collapse;width:100%;font-size:10px;color:#cbbdb3}#dc-csv-preview th,#dc-csv-preview td{padding:8px;border-bottom:1px solid #393036;text-align:right;white-space:nowrap}#dc-csv-preview th{color:#d4b68e}
+.dc-quality-list{font-size:11px;color:#cbbdb3;line-height:1.9;margin-top:10px}.dc-quality-list strong{color:#e1c49d}
+.dc-panel button:disabled{opacity:.55;cursor:wait}
 
 @media(min-width:650px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-card{min-height:135px}.form-grid{grid-template-columns:1fr 1fr}.ob-sequence{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.check-grid{grid-template-columns:1fr}.page{padding:18px 15px}.brand{font-size:14px;letter-spacing:3px}.status{font-size:8px;letter-spacing:1px}h1{letter-spacing:5px}.subtitle{letter-spacing:3px}#welcome{padding:45px 0}.dash-heading h2{font-size:19px}.form-panel,.saved-panel,.condition-group{padding:16px}}
@@ -501,8 +506,25 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <div class="dc-panel"><h3>SUPPORTED DATA STRUCTURE</h3><ul class="dc-list"><li>Instrument: XAUUSD CFD</li><li>Timeframes: 1m, 3m, 5m, 15m, 30m, 1h, 4h, Daily and Weekly (as available)</li><li>Standard fields: Timestamp, Open, High, Low, Close and Volume when supplied</li><li>Source identity and timezone metadata retained</li></ul></div>
 </div>
 <div class="dc-view" data-dc-view="import">
-<div class="dc-panel"><h3>IMPORT MARKET DATA</h3><p>CSV and MetaTrader HST are planned import formats. The import engine, file validation and conversion are not active yet, so files cannot be processed from this screen at this stage.</p><div class="dc-source"><strong>CSV IMPORT</strong><small>Planned: map timestamp and OHLC columns, identify delimiter and timestamp format, then normalize records.</small><span class="dc-status">IMPORT ENGINE · NOT IMPLEMENTED</span></div><div class="dc-source"><strong>MetaTrader HST</strong><small>Planned: read supported HST versions and convert records into the internal market-data format.</small><span class="dc-status">IMPORT ENGINE · NOT IMPLEMENTED</span></div></div>
-<div class="dc-panel"><h3>IMPORT WORKFLOW</h3><ul class="dc-list"><li>Select a file and identify its format.</li><li>Preview detected columns, timeframe and date range.</li><li>Normalize timestamps and OHLC values.</li><li>Run quality checks before registering the dataset.</li></ul></div>
+<div class="dc-panel"><h3>CSV HISTORICAL DATA IMPORT</h3><p>Select a CSV file containing historical OHLC prices. The file is processed locally in this browser and is not uploaded to a server. Maximum supported file size: 50 MB.</p>
+<div class="field"><label for="dc-csv-file">SELECT CSV FILE</label><input id="dc-csv-file" type="file" accept=".csv,text/csv"></div>
+<div id="dc-csv-workflow" hidden>
+<div class="form-grid">
+<div class="field"><label for="dc-csv-time">TIMESTAMP COLUMN</label><select id="dc-csv-time"></select></div>
+<div class="field"><label for="dc-csv-open">OPEN COLUMN</label><select id="dc-csv-open"></select></div>
+<div class="field"><label for="dc-csv-high">HIGH COLUMN</label><select id="dc-csv-high"></select></div>
+<div class="field"><label for="dc-csv-low">LOW COLUMN</label><select id="dc-csv-low"></select></div>
+<div class="field"><label for="dc-csv-close">CLOSE COLUMN</label><select id="dc-csv-close"></select></div>
+<div class="field"><label for="dc-csv-volume">VOLUME COLUMN (OPTIONAL)</label><select id="dc-csv-volume"></select></div>
+</div>
+<div class="field"><label for="dc-csv-timezone">TIMESTAMP TIMEZONE</label><select id="dc-csv-timezone"><option value="UTC">UTC (recommended for timestamps without timezone)</option><option value="Asia/Damascus">Asia/Damascus</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option><option value="Asia/Tokyo">Asia/Tokyo</option></select><small class="muted">Used only when a timestamp does not contain its own timezone. Date-only and local date/time strings are interpreted in the selected timezone.</small></div>
+<div class="dc-source"><strong id="dc-csv-file-name">Selected file</strong><small id="dc-csv-file-info"></small></div>
+<div class="dc-panel"><h3>DATA PREVIEW</h3><div id="dc-csv-preview" style="overflow-x:auto"></div></div>
+<button type="button" class="primary-btn" id="dc-csv-import">VALIDATE & IMPORT DATASET</button>
+</div>
+<div id="dc-csv-message" class="form-message" role="status" aria-live="polite">Choose a CSV file to begin. No file is sent to a server.</div>
+</div>
+<div class="dc-panel"><h3>OTHER FORMATS</h3><div class="dc-source"><strong>MetaTrader HST</strong><small>HST support will be added in a separate stage after CSV import is tested. This format is not yet supported.</small><span class="dc-status">PLANNED · NOT AVAILABLE YET</span></div></div>
 </div>
 <div class="dc-view" data-dc-view="quality">
 <div class="dc-panel"><h3>DATA QUALITY CONTROL</h3><p>Quality checks will run before a dataset becomes eligible for research or backtesting. No quality scan has been performed because no dataset is currently loaded.</p><span class="dc-status">NO DATASET TO SCAN</span></div>
@@ -595,6 +617,196 @@ toggle.textContent="TURN LIGHT ON";
 hint.textContent="Turn on the light to enter BLACK WOLF.";
 showScreen(welcome);
 });
+
+/* LOCAL CSV DATASET IMPORT */
+const DC_DB_NAME="blackWolfMarketData";
+const DC_DB_VERSION=1;
+let dcParsedRows=[];
+let dcCsvHeaders=[];
+let dcCsvFileName="";
+function dcOpenDatabase(){
+return new Promise((resolve,reject)=>{
+if(!("indexedDB" in window)){reject(new Error("IndexedDB is not available in this browser."));return;}
+const request=indexedDB.open(DC_DB_NAME,DC_DB_VERSION);
+request.onupgradeneeded=()=>{
+const db=request.result;
+if(!db.objectStoreNames.contains("datasets"))db.createObjectStore("datasets",{keyPath:"id"});
+if(!db.objectStoreNames.contains("candles")){
+const store=db.createObjectStore("candles",{keyPath:"id"});
+store.createIndex("datasetId","datasetId",{unique:false});
+}
+};
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error||new Error("Could not open local dataset storage."));
+});
+}
+function dcParseCSV(text){
+const first=(text.split(/\r?\n/,1)[0]||"");
+const candidates=[",",";","\t"];
+const delimiter=candidates.sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+const rows=[];let row=[],field="",quoted=false;
+for(let i=0;i<text.length;i++){
+const ch=text[i];
+if(quoted){
+if(ch==='"'&&text[i+1]==='"'){field+='"';i++;}
+else if(ch==='"')quoted=false;
+else field+=ch;
+}else if(ch==='"'&&field==="")quoted=true;
+else if(ch===delimiter){row.push(field.trim());field="";}
+else if(ch==="\n"||ch==="\r"){
+if(ch==="\r"&&text[i+1]==="\n")i++;
+row.push(field.trim());field="";
+if(row.some(v=>v!==""))rows.push(row);
+row=[];
+}else field+=ch;
+}
+if(quoted)throw new Error("The CSV contains an unclosed quoted field.");
+if(field!==""||row.length){row.push(field.trim());if(row.some(v=>v!==""))rows.push(row);}
+if(rows.length<2)throw new Error("The CSV must contain a header row and at least one data row.");
+const headers=rows[0].map((v,i)=>v||("Column "+(i+1)));
+const width=headers.length;
+return {headers,rows:rows.slice(1).map((r,i)=>({values:Array.from({length:width},(_,j)=>r[j]??""),line:i+2})),delimiter};
+}
+function dcGuessColumn(headers,patterns){
+return headers.findIndex(h=>patterns.some(p=>p.test(h.trim().toLowerCase())));
+}
+function dcFillColumnSelect(id,headers,selected,optional){
+const el=document.getElementById(id);el.innerHTML="";
+if(optional){const none=document.createElement("option");none.value="";none.textContent="Not provided";el.append(none);}
+headers.forEach((h,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=h;el.append(option);});
+el.value=selected>=0?String(selected):(optional?"":"0");
+}
+function dcPreviewCSV(){
+const target=document.getElementById("dc-csv-preview");
+const rows=dcParsedRows.slice(0,8);
+const table=document.createElement("table");
+const head=document.createElement("tr");
+dcCsvHeaders.forEach(h=>{const th=document.createElement("th");th.textContent=h;head.append(th);});
+const thead=document.createElement("thead");thead.append(head);table.append(thead);
+const body=document.createElement("tbody");
+rows.forEach(r=>{const tr=document.createElement("tr");r.values.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});body.append(tr);});
+table.append(body);target.replaceChildren(table);
+}
+function dcSetMessage(message,isError){
+const el=document.getElementById("dc-csv-message");el.textContent=message;el.style.color=isError?"#e0a0a0":"#c7a77e";
+}
+function dcParseNumber(value){
+const cleaned=String(value).trim().replace(/\s/g,"").replace(/,/g,"");
+if(cleaned==="")return NaN;
+return Number(cleaned);
+}
+function dcParseTimestamp(value,timeZone){
+const raw=String(value).trim();if(!raw)return NaN;
+if(/^\d{10}$/.test(raw))return Number(raw)*1000;
+if(/^\d{13}$/.test(raw))return Number(raw);
+const direct=Date.parse(raw);if(Number.isFinite(direct))return direct;
+const match=raw.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+if(!match)return NaN;
+const parts={year:+match[1],month:+match[2],day:+match[3],hour:+(match[4]||0),minute:+(match[5]||0),second:+(match[6]||0)};
+if(parts.month<1||parts.month>12||parts.day<1||parts.day>31)return NaN;
+let guess=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
+if(timeZone!=="UTC"){
+const fmt=new Intl.DateTimeFormat("en-CA",{timeZone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+for(let n=0;n<2;n++){
+const p={};fmt.formatToParts(new Date(guess)).forEach(x=>{if(x.type!=="literal")p[x.type]=Number(x.value);});
+const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);
+const desired=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
+guess+=desired-represented;
+}
+}
+return guess;
+}
+function dcBuildDataset(){
+const indexes={time:Number(val("dc-csv-time")),open:Number(val("dc-csv-open")),high:Number(val("dc-csv-high")),low:Number(val("dc-csv-low")),close:Number(val("dc-csv-close")),volume:val("dc-csv-volume")===""?null:Number(val("dc-csv-volume"))};
+if(new Set([indexes.time,indexes.open,indexes.high,indexes.low,indexes.close]).size!==5)throw new Error("Timestamp, Open, High, Low and Close must use different columns.");
+const timezone=val("dc-csv-timezone"),candles=[],errors=[],seen=new Set();
+dcParsedRows.forEach(row=>{
+const timestamp=dcParseTimestamp(row.values[indexes.time],timezone);
+const open=dcParseNumber(row.values[indexes.open]),high=dcParseNumber(row.values[indexes.high]),low=dcParseNumber(row.values[indexes.low]),close=dcParseNumber(row.values[indexes.close]);
+const volume=indexes.volume===null?null:dcParseNumber(row.values[indexes.volume]);
+if(!Number.isFinite(timestamp)||!Number.isFinite(open)||!Number.isFinite(high)||!Number.isFinite(low)||!Number.isFinite(close)||(volume!==null&&(!Number.isFinite(volume)||volume<0))){
+if(errors.length<12)errors.push("Row "+row.line+": invalid timestamp or numeric OHLC/volume value.");return;
+}
+if(open<=0||high<=0||low<=0||close<=0||high<Math.max(open,close,low)||low>Math.min(open,close,high)){
+if(errors.length<12)errors.push("Row "+row.line+": invalid OHLC price relationship.");return;
+}
+if(seen.has(timestamp)){if(errors.length<12)errors.push("Row "+row.line+": duplicate timestamp.");return;}
+seen.add(timestamp);
+candles.push({timestamp,open,high,low,close,volume});
+});
+if(errors.length)throw new Error("Validation found invalid rows. First issues: "+errors.join(" "));
+if(candles.length<2)throw new Error("At least two valid candles are required.");
+candles.sort((a,b)=>a.timestamp-b.timestamp);
+const gaps=[];for(let i=1;i<candles.length;i++){const delta=candles[i].timestamp-candles[i-1].timestamp;if(delta<=0)throw new Error("Timestamps are not unique and chronological.");gaps.push(delta);}
+const sortedGaps=gaps.slice().sort((a,b)=>a-b),median=sortedGaps[Math.floor(sortedGaps.length/2)];
+const gapCount=gaps.filter(g=>g>median*1.5).length;
+return {candles,median,gapCount,timezone};
+}
+async function dcStoreDataset(data){
+const db=await dcOpenDatabase();
+const id="csv-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
+const meta={id,name:dcCsvFileName,instrument:"XAUUSD",format:"CSV",source:"User import",timezone:data.timezone,recordCount:data.candles.length,firstTimestamp:data.candles[0].timestamp,lastTimestamp:data.candles[data.candles.length-1].timestamp,medianIntervalMs:data.median,gapCount:data.gapCount,quality:"Passed basic validation",importedAt:new Date().toISOString()};
+await new Promise((resolve,reject)=>{
+const tx=db.transaction(["datasets","candles"],"readwrite");
+tx.objectStore("datasets").add(meta);
+const store=tx.objectStore("candles");
+data.candles.forEach((c,i)=>store.add({...c,id:id+"-"+i,datasetId:id}));
+tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error("Local dataset save failed."));tx.onabort=()=>reject(tx.error||new Error("Local dataset save was interrupted."));
+});
+db.close();return meta;
+}
+async function dcRefreshDatasetSummary(){
+try{
+const db=await dcOpenDatabase();
+const items=await new Promise((resolve,reject)=>{const tx=db.transaction("datasets","readonly");const req=tx.objectStore("datasets").getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+db.close();
+const count=items.reduce((n,x)=>n+x.recordCount,0);
+document.querySelectorAll(".dc-stat")[1].querySelector("strong").textContent=count.toLocaleString()+" loaded";
+document.querySelectorAll(".dc-stat")[1].querySelector("small").textContent=items.length+" local dataset(s)";
+document.querySelectorAll(".dc-stat")[2].querySelector("strong").textContent=items.length?"Validated":"Not checked";
+document.querySelectorAll(".dc-stat")[2].querySelector("small").textContent="Basic OHLC validation completed.";
+document.querySelectorAll(".dc-stat")[3].querySelector("strong").textContent=items.length?"Available":"Unavailable";
+const panel=document.querySelector('[data-dc-view="historical"] .dc-panel');
+if(items.length){
+const list=document.createElement("div");list.className="dc-quality-list";
+items.slice().reverse().forEach(item=>{const p=document.createElement("p");p.textContent=item.name+" · "+item.recordCount.toLocaleString()+" candles · "+new Date(item.firstTimestamp).toISOString().slice(0,16)+" to "+new Date(item.lastTimestamp).toISOString().slice(0,16)+" UTC";list.append(p);});
+const old=panel.querySelector(".dc-quality-list");if(old)old.remove();panel.append(list);
+}
+const quality=document.querySelector('[data-dc-view="quality"] .dc-panel');
+quality.querySelector("p").textContent=items.length?"Basic import validation has passed for registered datasets. Gap counts are recorded with each dataset. Detailed quality scans will be expanded in a later stage.":"Quality checks run when a CSV dataset is imported.";
+}catch(error){console.warn("Dataset summary unavailable",error);}
+}
+document.getElementById("dc-csv-file").addEventListener("change",async function(){
+const file=this.files&&this.files[0];if(!file)return;
+if(file.size>50*1024*1024){dcSetMessage("File is larger than the 50 MB limit. Please split it into smaller files.",true);this.value="";return;}
+try{
+dcSetMessage("Reading CSV locally…",false);
+const raw=await file.text();const parsed=dcParseCSV(raw);
+dcCsvHeaders=parsed.headers;dcParsedRows=parsed.rows;dcCsvFileName=file.name;
+const patterns={time:[/time/,/date/,/timestamp/,/^datetime$/],open:[/^open$/,/\bo\b/],high:[/^high$/,/\bh\b/],low:[/^low$/,/\bl\b/],close:[/^close$/,/\bc$/],volume:[/^volume$/,/^vol$/,/^tick_volume$/]};
+for(const key of ["time","open","high","low","close","volume"]){
+const chosen=dcGuessColumn(dcCsvHeaders,patterns[key]);
+dcFillColumnSelect("dc-csv-"+key,dcCsvHeaders,chosen,key==="volume");
+}
+document.getElementById("dc-csv-workflow").hidden=false;
+document.getElementById("dc-csv-file-name").textContent=file.name;
+document.getElementById("dc-csv-file-info").textContent=parsed.rows.length.toLocaleString()+" data rows · "+parsed.headers.length+" columns · delimiter "+(parsed.delimiter==="\t"?"TAB":parsed.delimiter);
+dcPreviewCSV();
+dcSetMessage("File loaded. Confirm the column mapping and timestamp timezone, then validate and import.",false);
+}catch(error){dcParsedRows=[];document.getElementById("dc-csv-workflow").hidden=true;dcSetMessage(error.message||"Unable to read this CSV file.",true);}
+});
+document.getElementById("dc-csv-import").addEventListener("click",async function(){
+const button=this;button.disabled=true;button.textContent="VALIDATING…";
+try{
+const data=dcBuildDataset();
+dcSetMessage("Validation passed: "+data.candles.length.toLocaleString()+" candles; "+data.gapCount+" possible time gaps detected. Saving locally…",false);
+const meta=await dcStoreDataset(data);
+await dcRefreshDatasetSummary();
+dcSetMessage("Import complete. "+meta.recordCount.toLocaleString()+" candles saved on this device. Possible time gaps: "+meta.gapCount+". No data was uploaded.",false);
+}catch(error){dcSetMessage(error.message||"Import failed.",true);}
+finally{button.disabled=false;button.textContent="VALIDATE & IMPORT DATASET";}
+});
+dcRefreshDatasetSummary();
 
 /* STRATEGY BUILDER AND STORAGE */
 const STORAGE_KEY="blackWolfStrategiesV1";
