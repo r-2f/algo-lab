@@ -226,7 +226,7 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 </div>
 <p class="subsection-title">DAILY OPEN LEVEL</p>
 <div class="check-grid">
-<label class="check-option"><input class="liq-level-choice" type="checkbox" value="Daily Open">Daily Open (17:00 New York)</label>
+<label class="check-option"><input class="liq-level-choice" type="checkbox" value="Daily Open">Daily Open</label>
 </div>
 <p class="subsection-title">CURRENT SESSION LEVELS</p>
 <div class="check-grid">
@@ -747,7 +747,7 @@ lines.push('<div class="session-preview-row"><div class="session-original"><stro
 return;
 }
 const ambiguity=result.status==="ambiguous"?' · DST repeated time: earlier occurrence selected':'';
-lines.push('<div class="session-preview-row"><div class="session-converted"><strong>'+escapeHTML(session.name)+'</strong><br>'+escapeHTML(formatInZone(result.timestamp,displayZone))+ '</div><div class="session-zone">Displayed in '+escapeHTML(displayZone)+escapeHTML(ambiguity)+'</div></div>');
+lines.push('<div class="session-preview-row"><div class="session-converted"><strong>'+escapeHTML(session.name)+'</strong><br>'+escapeHTML(formatInZone(result.timestamp,displayZone))+'</div>'+(ambiguity?'<div class="session-zone">'+escapeHTML(ambiguity.slice(3))+'</div>':'')+'</div>');
 });
 return lines.join("");
 }
