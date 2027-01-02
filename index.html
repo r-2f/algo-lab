@@ -202,7 +202,8 @@ footer{text-align:center;padding:22px 0 8px;border-top:1px solid #292327;color:#
 <div class="form-grid">
 <div class="field"><label for="liq-side">LIQUIDITY SIDE</label><select id="liq-side"><option value="Any">Both sides</option><option value="Buy-side">Buy-side liquidity only</option><option value="Sell-side">Sell-side liquidity only</option></select></div>
 <div class="field"><label for="liq-event">LIQUIDITY EVENT</label><select id="liq-event"><option value="Sweep">Liquidity sweep (take and reject the level)</option><option value="Touch">Level touch</option><option value="Break">Level break</option></select></div>
-<div class="field"><label for="liq-timeframe">LIQUIDITY TIMEFRAME</label><select id="liq-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option></select></div>
+<div class="field"><label for="liq-level-timeframe">STRUCTURAL LEVEL REFERENCE TIMEFRAME</label><select id="liq-level-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes">5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours" selected>4 Hours</option><option value="Daily">Daily</option><option value="Weekly">Weekly</option></select><p class="muted">Used to identify Swing High/Low, Equal Highs/Lows and Old High/Low. Fixed-period levels such as PDH and PWH keep their own daily/weekly definitions.</p></div>
+<div class="field"><label for="liq-timeframe">SWEEP DETECTION TIMEFRAME</label><select id="liq-timeframe"><option value="1 minute">1 Minute</option><option value="3 minutes">3 Minutes</option><option value="5 minutes" selected>5 Minutes</option><option value="15 minutes">15 Minutes</option><option value="30 minutes">30 Minutes</option><option value="1 hour">1 Hour</option><option value="4 hours">4 Hours</option><option value="Daily">Daily</option><option value="Weekly">Weekly</option></select><p class="muted">The timeframe used to detect price sweeping the selected liquidity level.</p></div>
 <div class="field"><label for="liq-lookback">LEVEL LOOKBACK (CANDLES)</label><input id="liq-lookback" type="number" min="5" max="500" value="50"></div>
 <div class="field"><label for="liq-confirmation">SWEEP CONFIRMATION</label><select id="liq-confirmation"><option value="WickReject">Wick beyond level, then close back inside</option><option value="CloseBeyond">Candle close beyond the level</option><option value="TouchOnly">Touch is sufficient</option></select></div>
 </div>
@@ -585,6 +586,8 @@ const normalized={...source};
 
 normalized.marketStructure={...(source.marketStructure||{})};
 normalized.liquidity={...(source.liquidity||{})};
+/* Legacy strategies used one liquidity timeframe for both level discovery and sweep detection. Preserve that behavior when migrating. */
+if(!normalized.liquidity.levelTimeframe){normalized.liquidity.levelTimeframe=normalized.liquidity.timeframe||"4 hours";}
 normalized.fvg={...(source.fvg||{})};
 normalized.powerOfThree={...(source.powerOfThree||{})};
 normalized.openPriceAlignment={...(source.openPriceAlignment||{})};
@@ -852,7 +855,7 @@ dailyOpen:{timezone:"America/New_York",open:"17:00"}
 
 const liquidity={
 enabled:checked("liq-enabled"),side:val("liq-side"),levelSource:"Multiple",
-event:val("liq-event"),timeframe:val("liq-timeframe"),lookback:Number(val("liq-lookback")),
+event:val("liq-event"),levelTimeframe:val("liq-level-timeframe"),timeframe:val("liq-timeframe"),lookback:Number(val("liq-lookback")),
 confirmation:val("liq-confirmation"),selectedLevels:getCheckedLiquidityLevels(),sessions
 };
 
@@ -1080,6 +1083,7 @@ const liq=item.liquidity;
 setChecked("liq-enabled",liq.enabled);
 setVal("liq-side",liq.side||"Any");
 setVal("liq-event",liq.event||"Sweep");
+setVal("liq-level-timeframe",liq.levelTimeframe||liq.timeframe||"4 hours");
 setVal("liq-timeframe",liq.timeframe||"5 minutes");
 setVal("liq-lookback",liq.lookback||50);
 setVal("liq-confirmation",liq.confirmation||"WickReject");
