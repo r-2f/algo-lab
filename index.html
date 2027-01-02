@@ -699,9 +699,9 @@ function dcParseTimestamp(value,timeZone){
 const raw=String(value).trim();if(!raw)return NaN;
 if(/^\d{10}$/.test(raw))return Number(raw)*1000;
 if(/^\d{13}$/.test(raw))return Number(raw);
-const direct=Date.parse(raw);if(Number.isFinite(direct))return direct;
+if(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(raw)){const zoned=Date.parse(raw);if(Number.isFinite(zoned))return zoned;}
 const match=raw.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
-if(!match)return NaN;
+if(!match){const fallback=Date.parse(raw);return Number.isFinite(fallback)?fallback:NaN;}
 const parts={year:+match[1],month:+match[2],day:+match[3],hour:+(match[4]||0),minute:+(match[5]||0),second:+(match[6]||0)};
 if(parts.month<1||parts.month>12||parts.day<1||parts.day>31)return NaN;
 let guess=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second);
